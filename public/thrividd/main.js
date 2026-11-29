@@ -314,7 +314,7 @@ vec3 hsv2rgb(vec3 c) {
 function triplanar(mat, p) {
   mat.map = null; mat.roughnessMap = null; mat.normalMap = null;
   mat.color.set(1, 1, 1);
-  mat.roughness = 1; mat.metalness = 0;
+  mat.roughness = 1; mat.metalness = p.metalness ?? 0;
   const u = {
     tpDiff: { value: tex(p.diff, true) },
     tpRough: { value: p.rough ? tex(p.rough, false) : tex(p.diff, false) },
