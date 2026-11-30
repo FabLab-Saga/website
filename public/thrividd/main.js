@@ -254,12 +254,15 @@ function sideSize() {
   if (phone() && !$('tour').hidden) return $('tour').offsetHeight + $('tools').querySelector('.nav').offsetHeight;   // caption + nav
   return 0;
 }
+function setFrame(cam, s) {                         // s px of the screen taken by a panel (see sideSize)
+  const w = innerWidth, h = innerHeight;
+  if (s < 0.5) { cam.clearViewOffset(); cam.aspect = w / h; }
+  else if (w > 640) { cam.aspect = (w + s) / h; cam.setViewOffset(w + s, h, s, 0, w, h); }
+  else { cam.aspect = w / (h + s); cam.setViewOffset(w, h + s, 0, s, w, h); }
+  cam.updateProjectionMatrix();
+}
 function applyView() {
-  const w = innerWidth, h = innerHeight, s = view.size * view.k;
-  if (s < 0.5) { camera.clearViewOffset(); camera.aspect = w / h; }
-  else if (w > 640) { camera.aspect = (w + s) / h; camera.setViewOffset(w + s, h, s, 0, w, h); }
-  else { camera.aspect = w / (h + s); camera.setViewOffset(w, h + s, 0, s, w, h); }
-  camera.updateProjectionMatrix();
+  setFrame(camera, view.size * view.k);
   dirty = true;
 }
 function syncView() { const s = sideSize(); if (s) view.size = s; view.target = s ? 1 : 0; dirty = true; }
@@ -542,13 +545,16 @@ const V = (a) => new THREE.Vector3(...a);
 let move = null;           // { p0,t0,f0, p1,t1,f1, dur, t, ease, done }
 const easeIO = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 function pose() { return { pos: camera.position.clone(), target: orbit.target.clone(), fov: camera.fov, shift: lensShift }; }
-function flyTo(p, { dur = 1.6, ease = easeIO, done = null } = {}) {
+// via: control point of a quadratic curve for the camera position (a move that bends around something);
+// step(pos): called every frame of the move until it returns true
+function flyTo(p, { dur = 1.6, ease = easeIO, done = null, via = null, step = null } = {}) {
   userTook = false;
   const from = pose();
   if (reduceMotion.matches) dur = 0;
   if (dur <= 0) { applyPose(p); move = null; done && done(); return; }
-  move = { a: from, b: p, dur, t: 0, ease, done };
+  move = { a: from, b: p, dur, t: 0, ease, done, via, step };
 }
+const bez = (a, c, b, t) => a.clone().multiplyScalar((1 - t) * (1 - t)).addScaledVector(c, 2 * t * (1 - t)).addScaledVector(b, t * t);
 function applyPose(p) {
   camera.position.copy(p.pos);
   orbit.target.copy(p.target);
@@ -562,8 +568,10 @@ function stepMove(dt) {
   if (!move) return;
   move.t = Math.min(1, move.t + dt / move.dur);
   const k = move.ease(move.t);
-  camera.position.lerpVectors(move.a.pos, move.b.pos, k);
+  if (move.via) camera.position.copy(bez(move.a.pos, move.via, move.b.pos, k));
+  else camera.position.lerpVectors(move.a.pos, move.b.pos, k);
   orbit.target.lerpVectors(move.a.target, move.b.target, k);
+  if (move.step && move.step(camera.position)) move.step = null;
   camera.fov = move.a.fov + (move.b.fov - move.a.fov) * k;
   lensShift = (move.a.shift || 0) + ((move.b.shift || 0) - (move.a.shift || 0)) * k;
   camera.updateProjectionMatrix();
@@ -615,7 +623,11 @@ function overviewPose(az = 0) {
   const dir = new THREE.Vector3(Math.cos(r) * Math.cos(el), Math.sin(el), -Math.sin(r) * Math.cos(el));
   const fov = tall ? 50 : 37;
   const R = freeRect();
-  fitCam.fov = fov; fitCam.aspect = innerWidth / innerHeight; fitCam.near = 0.1; fitCam.far = 800; fitCam.updateProjectionMatrix();
+  // fit with the projection the screen will settle on: on a phone the tour caption also offsets the frame
+  // (read from the page now; the panel observer may not have run yet)
+  fitCam.fov = fov; fitCam.near = 0.1; fitCam.far = 800; setFrame(fitCam, sideSize());
+  const gx = fitCam.view?.enabled ? fitCam.view.width / fitCam.view.fullWidth : 1;
+  const gy = fitCam.view?.enabled ? fitCam.view.height / fitCam.view.fullHeight : 1;
   const centre = new THREE.Vector3(27.0, 1.2, -27.8);
   const bounds = (d, c) => {
     fitCam.position.copy(c).addScaledVector(dir, d); fitCam.lookAt(c); fitCam.updateMatrixWorld();
@@ -635,7 +647,7 @@ function overviewPose(az = 0) {
     const ex = ((b.x0 + b.x1) - (R.x0 + R.x1)) / 2, ey = ((b.y0 + b.y1) - (R.y0 + R.y1)) / 2;
     const tH = Math.tan(THREE.MathUtils.degToRad(fov) / 2) * d;
     const right = new THREE.Vector3().setFromMatrixColumn(fitCam.matrixWorld, 0), up = new THREE.Vector3().setFromMatrixColumn(fitCam.matrixWorld, 1);
-    centre.addScaledVector(right, ex * tH * fitCam.aspect).addScaledVector(up, ey * tH);
+    centre.addScaledVector(right, ex * tH * fitCam.aspect * gx).addScaledVector(up, ey * tH * gy);
   }
   return { pos: centre.clone().addScaledVector(dir, d * 1.0), target: centre, fov };
 }
@@ -666,6 +678,93 @@ const AXES = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1
 function roomy(p) {
   for (const a of AXES) { ray.set(p, a); ray.far = 0.35; if (ray.intersectObjects(solids, false).some((h) => h.object.visible)) return false; }
   return true;
+}
+// A tour move between two eye-level views bends around whatever stands between them (the print shelf, a
+// partition). Once the BVH is ready, a clearance map of the lab at eye height (1.2-2.0 m) is built from rows of
+// rays in both directions along x and z, 10 cm cells, then a chamfer distance to the nearest surface. Of the
+// quadratic curves with a control point on a 25 cm grid, the shortest that keeps 50 cm clear replaces a straight
+// line that does not; failing that, a straight line that keeps 25 cm stays, else the shortest curve keeping 32 cm
+// (a doorway). Moves with no such curve stay straight.
+let bvhOK = false; bvhReady.then(() => { bvhOK = true; });
+const CLR = { ok: false, step: 0.1, x0: LAB.min.x, z0: LAB.min.z, nx: 0, nz: 0, d: null };
+bvhReady.then(() => setTimeout(() => {
+  const s = CLR.step, nx = (CLR.nx = Math.ceil((LAB.max.x - LAB.min.x) / s)), nz = (CLR.nz = Math.ceil((LAB.max.z - LAB.min.z) / s));
+  const occ = new Uint8Array(nx * nz), rc = new THREE.Raycaster(), lines = [];
+  for (const y of [1.2, 1.6, 2.0]) {
+    for (let k = 0; k < nz; k++) lines.push([y, 'x', k]);
+    for (let k = 0; k < nx; k++) lines.push([y, 'z', k]);
+  }
+  const mark = (p) => {
+    const i = Math.floor((p.x - CLR.x0) / s), j = Math.floor((p.z - CLR.z0) / s);
+    if (i >= 0 && j >= 0 && i < nx && j < nz) occ[j * nx + i] = 1;
+  };
+  let n = 0;
+  const chunk = () => {
+    const t = performance.now();
+    while (n < lines.length && performance.now() - t < 10) {
+      const [y, ax, k] = lines[n++];
+      for (const sg of [1, -1]) {
+        const o = ax === 'x' ? new THREE.Vector3(sg > 0 ? LAB.min.x : LAB.max.x, y, CLR.z0 + (k + 0.5) * s)
+          : new THREE.Vector3(CLR.x0 + (k + 0.5) * s, y, sg > 0 ? LAB.min.z : LAB.max.z);
+        rc.set(o, ax === 'x' ? new THREE.Vector3(sg, 0, 0) : new THREE.Vector3(0, 0, sg));
+        rc.far = 30; rc.firstHitOnly = false;
+        for (const h of rc.intersectObjects(solids, false)) mark(h.point);
+      }
+    }
+    if (n < lines.length) return setTimeout(chunk, 0);
+    const d = new Float32Array(nx * nz), D = 1, E = Math.SQRT2;      // two-pass chamfer distance, in cells
+    for (let q = 0; q < d.length; q++) d[q] = occ[q] ? 0 : 1e6;
+    for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) {
+      const q = j * nx + i; let v = d[q];
+      if (i > 0) v = Math.min(v, d[q - 1] + D);
+      if (j > 0) { v = Math.min(v, d[q - nx] + D); if (i > 0) v = Math.min(v, d[q - nx - 1] + E); if (i < nx - 1) v = Math.min(v, d[q - nx + 1] + E); }
+      d[q] = v;
+    }
+    for (let j = nz - 1; j >= 0; j--) for (let i = nx - 1; i >= 0; i--) {
+      const q = j * nx + i; let v = d[q];
+      if (i < nx - 1) v = Math.min(v, d[q + 1] + D);
+      if (j < nz - 1) { v = Math.min(v, d[q + nx] + D); if (i < nx - 1) v = Math.min(v, d[q + nx + 1] + E); if (i > 0) v = Math.min(v, d[q + nx - 1] + E); }
+      d[q] = v;
+    }
+    for (let q = 0; q < d.length; q++) d[q] *= s;
+    CLR.d = d; CLR.ok = true;
+  };
+  chunk();
+}, 300));
+function clearance(p) {                              // metres from p to the nearest surface at eye height
+  const i = Math.floor((p.x - CLR.x0) / CLR.step), j = Math.floor((p.z - CLR.z0) / CLR.step);
+  if (i < 0 || j < 0 || i >= CLR.nx || j >= CLR.nz) return 9;
+  return CLR.d[j * CLR.nx + i];
+}
+function ceilingAbove(p) {                           // height of the first surface above p (with the ceilings in)
+  if (!bvhOK) return 2.6;
+  ray.set(p, new THREE.Vector3(0, 1, 0)); ray.far = 6;
+  const h = ray.intersectObjects(solids, false)[0];
+  return h ? Math.min(3.4, h.point.y) : 3.4;
+}
+function pathClear(a, c, b, r = 0.32) {              // near either end the need relaxes to what that pose has
+  const len = a.distanceTo(b) + (c ? a.distanceTo(c) + c.distanceTo(b) : 0), n = Math.max(8, Math.ceil(len / 0.08));
+  for (let k = 1; k < n; k++) {
+    const p = c ? bez(a, c, b, k / n) : a.clone().lerp(b, k / n);
+    const need = Math.min(r, 0.1 + Math.min(p.distanceTo(a), p.distanceTo(b)));
+    if (clearance(p) < need) return false;
+  }
+  return true;
+}
+function routeVia(a, b) {
+  if (!CLR.ok || pathClear(a, null, b, 0.5)) return null;
+  const y = (a.y + b.y) / 2, cands = [];
+  for (let x = Math.min(a.x, b.x) - 4; x <= Math.max(a.x, b.x) + 4; x += 0.25) {
+    for (let z = Math.min(a.z, b.z) - 4; z <= Math.max(a.z, b.z) + 4; z += 0.25) {
+      const c = new THREE.Vector3(x, y, z), m = bez(a, c, b, 0.5);
+      cands.push({ c, len: a.distanceTo(m) + m.distanceTo(b) });
+    }
+  }
+  cands.sort((p, q) => p.len - q.len);
+  for (const { c } of cands) if (pathClear(a, c, b, 0.5)) return c;
+  if (pathClear(a, null, b, 0.25)) return null;
+  for (const { c } of cands) if (pathClear(a, c, b, 0.32)) return c;
+  return null;
 }
 const poseCache = {};
 function machinePose(slug) {
@@ -715,16 +814,27 @@ function machinePose(slug) {
 // ------------------------------------------------------------ guided tour
 const W = Object.fromEntries((info.walk || []).map((w) => [w.name.replace(/^Walk_\d+_/, ''), w]));
 const shot = (name, from = 'start', to = 'end') => ({ a: W[name][from], b: W[name][to] });
+// Tour audit (t_639a662f) against the current layout. Where a film walk ends against a wall or a partition, the
+// stop drifts only the first part of it; where the caption would cover the subject, the view turns a little;
+// where the subject has moved since the film was shot, the stop has its own eye-level poses in the film's camera
+// format (web coordinates, level target, lens shift).
+const lerpCam = (c0, c1, f) => ({ ...c0, pos: c0.pos.map((v, k) => v + (c1.pos[k] - v) * f), level: c0.level.map((v, k) => v + (c1.level[k] - v) * f) });
+const upTo = (s, f) => ({ a: s.a, b: lerpCam(s.a, s.b, f) });
+const aim = (s, d) => ({ a: { ...s.a, level: s.a.level.map((v, k) => v + d[k]) }, b: { ...s.b, level: s.b.level.map((v, k) => v + d[k]) } });
+const eye = (pos, level, vfov, shift_y) => ({ pos, level, target: level, vfov, shift_y, aspect: 16 / 9 });
+// Electronics: Walk_10_Electronics looks away from the bench in the current layout; these poses stand in for it
+// (a later change to that film camera does not reach the tour while they do).
+const BENCH = [26.3, 1.5, -34.05];                   // between the two SRM-20s on the electronics bench
 const STOPS = [
   { title: 'Inngangur', text: 'Fab Lab SAGA er í Sögu við Hagatorg. Gengið er inn úr anddyri hússins og vaktin situr beint á móti dyrunum.', ...shot('Hall') },
-  { title: 'Vinnurými', text: 'Fjögur vinnuborð standa í miðri smiðjunni. Þar er teiknað, sett saman og prófað, og öll tækjasvæðin eru í nokkurra skrefa fjarlægð.', ...shot('Closing') },
-  { title: 'Geislaskeri', text: 'Tveir Glowforge Pro HD, Glowforge Aura og xTool F1 Ultra standa á bekk við gluggann. Epilog Fusion Edge 24 tekur stærri plötur.', ...shot('Laser') },
+  { title: 'Vinnurými', text: 'Fjögur vinnuborð standa í miðri smiðjunni. Þar er teiknað, sett saman og prófað, og öll tækjasvæðin eru í nokkurra skrefa fjarlægð.', ...upTo(shot('Closing'), 0.6) },
+  { title: 'Geislaskeri', text: 'Tveir Glowforge Pro HD, Glowforge Aura og xTool F1 Ultra standa á bekk við gluggann. Epilog Fusion Edge 24 tekur stærri plötur.', ...upTo(aim(shot('Laser'), [0.7, 0, 0]), 0.8) },   // turned toward the window bench, clear of the caption
   { title: 'Þrívíddarprentari', text: 'Prentstöðin er ein hilla með fimmtán hólfum. Sjö Prusa-prentarar eru hver í sínu hólfi, og þar eru líka prentarar frá Creality, Bambu Lab og Flashforge.', ...shot('PrintFarm') },
   { title: 'Fræsivél', text: 'ShopBot PRSalpha fræsir heilar plötur í fræsirýminu bak við glervegginn. Efnið kemur inn um hleðsludyr beint að fræsiborðinu.', ...shot('CNCGlass') },
-  { title: 'Rafeindaverkstæði', text: 'Á rafeindabekknum eru tvær Roland SRM-20 fyrir rásaplötur, lóðstöðvar og mælitæki. Íhlutirnir eru í skúffum við gluggann.', ...shot('Electronics') },
+  { title: 'Rafeindaverkstæði', text: 'Á rafeindabekknum eru tvær Roland SRM-20 fyrir rásaplötur, lóðstöðvar og mælitæki. Íhlutirnir eru í skúffum við gluggann.', a: eye([23.3, 1.5, -32.85], BENCH, 45.75, -0.12), b: eye([24.4, 1.5, -32.95], BENCH, 45.75, -0.12) },
   { title: 'Textílsvæði', text: 'Saumavél, útsaumsvél og overlock-vél eru á borðinu, ásamt hitapressum fyrir boli, töskur og bolla.', ...shot('Craft') },
   { title: 'Verkfæri', text: 'Handverkfærin hanga á glerveggnum ofan við borð og verkfærasafnið er í hillunum. Vínylskerar, Cricut-vélar og Mayku FormBox eru í horninu.', ...shot('ToolWide') },
-  { title: 'Búnaðarbanki SFS', text: 'Búnaðarbanki SFS lánar skólum og frístundastarfi borgarinnar tæki og búnað. Hann er aðeins fyrir starfsfólk og inn í hann er gengið um bókaskáp.', ...shot('Bank'), door: true },
+  { title: 'Búnaðarbanki SFS', text: 'Búnaðarbanki SFS lánar skólum og frístundastarfi borgarinnar tæki og búnað. Hann er aðeins fyrir starfsfólk og inn í hann er gengið um bókaskáp.', ...upTo(shot('Bank'), 0.72), door: true },
   { title: 'Yfirsýn', text: 'Smiðjan í heild. Veldu tæki til að lesa um það, eða opnaðu Tækjakost.', overview: true },
 ];
 const camPose = (c) => { const fov = fovFor(c.vfov); return { pos: V(c.pos), target: V(c.level), fov, shift: shiftNdc(c.shift_y, c.vfov, fov, c.aspect) }; };
@@ -750,6 +860,10 @@ function stopPoses(s) {
   return { a: camPose(s.a), b: camPose(s.b) };
 }
 function goStop(i, { play = tour.playing, instant = false, at = 0 } = {}) {
+  // Cut at the entrance threshold: interpolating between these film poses crosses the jamb.
+  if (tour.active && ((tour.i === 0 && i === 1) || (tour.i === 1 && i === 0))) instant = true;
+  // Previous from Electronics to CNC or Bank to Tools would pass through a partition.
+  if (tour.active && ((tour.i === 5 && i === 4) || (tour.i === 8 && i === 7))) instant = true;
   closePanels();
   tour.active = true; tour.i = (i + STOPS.length) % STOPS.length; tour.playing = play;
   const s = STOPS[tour.i];
@@ -770,8 +884,18 @@ function goStop(i, { play = tour.playing, instant = false, at = 0 } = {}) {
   // interior stops switch the cut off before the move lands, the overview switches it on at the start
   if (s.overview) setCut(true);
   const far = camera.position.distanceTo(start.pos) > 12 || instant || reduceMotion.matches;
-  if (far && !s.overview) { setCut(false); }
-  flyTo(start, { dur: instant ? 0 : (far ? 2.2 : 1.8), done: arrive });
+  // the path: out of a room and into one vertically (the dollhouse has no ceilings to cross), around obstacles
+  // between two rooms; coming down from above, the ceilings return once the camera is below them
+  const from = camera.position.clone(), animate = !instant && !reduceMotion.matches;
+  let via = null, step = null;
+  if (animate && s.overview && from.y < 3) via = new THREE.Vector3(from.x, Math.max(start.pos.y * 0.6, 12), from.z);
+  else if (animate && !s.overview && from.y > 4.5) {
+    via = new THREE.Vector3(start.pos.x, Math.max(from.y * 0.6, 12), start.pos.z);
+    const ceil = ceilingAbove(start.pos) - 0.25;
+    step = (p) => { if (p.y > ceil) return false; if (tour.active && STOPS[tour.i] === s) setCut(false); return true; };
+  } else if (animate && !s.overview && from.y < 3) via = routeVia(from, start.pos);
+  if (far && !s.overview && !step) { setCut(false); }
+  flyTo(start, { dur: instant ? 0 : (far ? 2.2 : 1.8), done: arrive, via, step });
   if (!s.overview && !instant && !far) setTimeout(() => { if (tour.active && STOPS[tour.i] === s) setCut(false); }, 900);
 }
 function stepTour(dt) {
