@@ -24,11 +24,9 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      # Served at fablab-saga.github.io/website/ until the custom domain exists;
-      # then drop PREVIEW_BASE so the site builds at the root.
+      # Served at the root of https://fablabsaga.hi.is (custom domain set under
+      # Settings > Pages). fablab-saga.github.io/website/ redirects there.
       - run: npm run build
-        env:
-          PREVIEW_BASE: /website/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
