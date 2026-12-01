@@ -32,7 +32,6 @@ const params = new URLSearchParams(location.search);
 if (params.has('clean')) document.body.classList.add('clean');      // UI-free frames for comparisons
 
 // ------------------------------------------------------------ content
-const SITE = 'https://fablab-saga.github.io/website';
 const [content, logoSvg] = await Promise.all([
   getJSON('data/content.json'),
   fetch('fablab-saga.svg').then((r) => r.text()).catch(loadFailed),
