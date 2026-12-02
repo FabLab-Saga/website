@@ -1,7 +1,7 @@
 ---
 title: Handskanni [gerð]
 description: "[Lýsing tækis]"
-published: false
+published: true
 category: skanni
 quantity: 1
 modelConfirmed: false

@@ -1,7 +1,7 @@
 ---
 title: LOKLiK hitapressa [gerð]
 description: "[Lýsing tækis]"
-published: false
+published: true
 category: hitapressur
 quantity: 1
 modelConfirmed: false

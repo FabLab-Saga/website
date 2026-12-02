@@ -1,5 +1,6 @@
 ---
 import { getCollection, getEntry } from 'astro:content';
+import PartnerLogos from '../components/PartnerLogos.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import HeroTile from '../components/HeroTile.astro';
 import Photo from '../components/Photo.astro';
@@ -26,7 +27,7 @@ const candidates = await Promise.all(p.news!.featured.map(async (item) => {
 const featured = candidates.filter(item => item.data.published || import.meta.env.BASE_URL !== '/' || import.meta.env.DEV);
 ---
 <SiteLayout title={p.title} description={p.description} class="home">
-  <section class="wall" aria-labelledby="h-saga" data-wall>
+  <section class="wall" aria-labelledby="h-saga" data-wall data-turn-label={s.labels.wallTurn}>
     <span class="deco half c-blue w2" aria-hidden="true" />
     <HeroTile category="laser" title={byId.laser.title} image={byId.laser.image!} shape="r-tl" />
     <span class="deco sq c-orange" aria-hidden="true" />
@@ -74,5 +75,5 @@ const featured = candidates.filter(item => item.data.published || import.meta.en
     </article>)}</div>
   </section>
 
-  <section class="partners" aria-labelledby="h-samstarf"><h2 id="h-samstarf">{p.partners!.title}</h2><p>{p.partners!.text}</p><ul>{s.partners.map(partner => <li>{partner.name}</li>)}</ul></section>
+  <section class="partners" aria-labelledby="h-samstarf"><h2 id="h-samstarf">{p.partners!.title}</h2><p>{p.partners!.text}</p><PartnerLogos /></section>
 </SiteLayout>

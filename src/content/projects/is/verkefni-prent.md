@@ -1,5 +1,5 @@
 ---
-title: "[Heiti verkefnis]"
+title: Dæmi um þrívíddarprentað verkefni
 description: "[Stutt lýsing á verkefninu og hugmyndinni að baki því]"
 published: false
 date: "[Dagsetning]"

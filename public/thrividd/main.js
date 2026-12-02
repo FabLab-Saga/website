@@ -80,6 +80,9 @@ function showFallback() {
   }
   $('fbGroups').append(wrap);
   $('fallback').hidden = false;
+  const skip = document.querySelector('.skip');
+  skip.href = '#fbGroups';
+  skip.textContent = document.getElementById('fbTitle').textContent;
   $('loading').remove();
   for (const id of ['tools', 'c']) $(id).hidden = true;
   window.sagaReady = true;
@@ -936,7 +939,9 @@ function stopTour() {
   tour.active = false; tour.playing = false; tour.phase = 'idle';
   if (move) move = null;
   door.target = 0;
+  const returnFocus = $('tour').contains(document.activeElement);
   $('tour').hidden = true;
+  if (returnFocus) $('bTour').focus({ preventScroll: true });
   $('bTour').setAttribute('aria-pressed', 'false');
   if (/^#stop=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
 }

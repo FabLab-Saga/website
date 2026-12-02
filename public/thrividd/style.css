@@ -16,7 +16,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip{position:fixed;left:var(--pad);top:-60px;background:var(--ink);color:var(--bg);padding:10px 16px;font-weight:700;z-index:30}
-.skip:focus{top:8px}
+.skip:focus{top:8px;z-index:55}
 
 /* header: logo block left, text navigation right; flat blocks so they read over any view */
 .top{position:fixed;left:var(--pad);right:var(--pad);top:var(--pad);display:flex;justify-content:space-between;align-items:flex-start;gap:16px;z-index:10;pointer-events:none}
@@ -38,6 +38,8 @@ body.no-walk .walk-only{display:none}
 #cameraTools{width:350px}body.walk #cameraTools{display:none}
 @media(max-height:550px){body.panel-open #cameraTools,body:has(#tour:not([hidden])) #cameraTools{display:none}}
 /* guided tour */
+.tour{overflow-y:auto;overscroll-behavior:contain;max-height:calc(100dvh - 2*var(--pad))}
+@media(max-height:550px) and (min-width:641px){.tour{max-height:calc(100dvh - 110px - 2*var(--pad))}}
 .tour{position:fixed;left:var(--pad);bottom:var(--pad);width:min(480px,calc(100vw - 2*var(--pad)));background:var(--bg);padding:21px 24px 0;z-index:9}
 .tour-count{margin:0 0 8px;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-variant-numeric:tabular-nums}
 .tour h2{font-size:clamp(28px,2.4vw,36px);font-weight:800;letter-spacing:-.02em;padding-bottom:12px;border-bottom:3px solid var(--ink)}
@@ -146,6 +148,7 @@ body.walk .tour{display:none}
   .nav li{flex:1}
   .nav button{width:100%;font-size:16px;padding:14px 4px 11px;text-align:center}
   .tour{left:0;right:0;width:auto;bottom:calc(52px + env(safe-area-inset-bottom));padding:14px 16px 0}
+  .tour{max-height:calc(100dvh - var(--navh,52px) - env(safe-area-inset-bottom) - 64px)}
   .tour h2{font-size:28px;padding-bottom:8px}
   .tour-text{font-size:17px;margin:10px 0 12px;min-height:0}
   .tour-ctl{padding-bottom:14px}

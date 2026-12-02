@@ -1,7 +1,7 @@
 ---
 title: Overlock-vél [gerð]
 description: "[Lýsing tækis]"
-published: false
+published: true
 category: textill
 quantity: 1
 modelConfirmed: false

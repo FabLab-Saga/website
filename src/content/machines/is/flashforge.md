@@ -1,7 +1,7 @@
 ---
 title: Flashforge [gerð]
 description: "[Lýsing tækis]"
-published: false
+published: true
 category: prent
 quantity: 1
 modelConfirmed: false

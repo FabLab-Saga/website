@@ -1,7 +1,7 @@
 ---
 title: Cricut EasyPress [gerð]
 description: "[Lýsing tækis]"
-published: false
+published: true
 category: hitapressur
 quantity: 2
 modelConfirmed: false

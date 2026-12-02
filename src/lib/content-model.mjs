@@ -34,7 +34,7 @@ export const schemas = {
   site: z.object({
     name: text('Heiti smiðju'), nav: list('Aðalvalmynd', link),
     labels: object('Sameiginlegir textar', {
-      skip: text('Hoppa í efni'), nav: text('Heiti valmyndar'), menu: text('Opna valmynd'), logo: text('Heiti merkistengils'), university: text('Heiti háskólamerkis'),
+      wallTurn: text('Snúa formi á veggnum ({n})'), skip: text('Hoppa í efni'), nav: text('Heiti valmyndar'), menu: text('Opna valmynd'), logo: text('Heiti merkistengils'), university: text('Heiti háskólamerkis'),
       visit: text('Heimsókn'), hours: text('Opnunartími'), where: text('Hvar'), access: text('Aðgangur'),
       contact: text('Hafa samband'), email: text('Netfang'), phone: text('Sími'), opens: text('Opnar'), draft: text('Drög'),
       newsKind: text('Frétt'), courseKind: text('Námskeið'), eventKind: text('Viðburður'),
@@ -55,7 +55,7 @@ export const schemas = {
       email: text('Netfang'), phone: text('Sími'), more: link,
     }),
     footer: object('Síðufótur', { institution: text('Stofnun'), imageNote: prose('Upplýsingar um myndir') }),
-    partners: list('Samstarfsaðilar', object('Samstarfsaðili', { name: text('Heiti') })),
+    partners: list('Samstarfsaðilar', object('Samstarfsaðili', { name: text('Heiti'), logo: optional(z.string().regex(/^\/brand\/[a-z0-9-]+\.(svg|png)$/).meta({ label: 'Slóð að merki' })) })),
   }).strict(),
   pages: z.object({
     ...base,

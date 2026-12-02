@@ -2,7 +2,7 @@
 title: Original Prusa i3 MK3S+
 description: Sjö Original Prusa i3 MK3S+ prentarar mynda prentaraflota smiðjunnar. Þeir prenta
   þrívíð líkön lag fyrir lag úr plastþræði og henta fyrir frumgerðir, kennslulíkön og smærri hluti.
-published: false
+published: true
 category: prent
 quantity: 7
 modelConfirmed: true

@@ -1,7 +1,7 @@
 ---
 title: Creality CR-10 Max
 description: "[Lýsing tækis]"
-published: false
+published: true
 category: prent
 quantity: 1
 modelConfirmed: true

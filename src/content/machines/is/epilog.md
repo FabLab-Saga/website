@@ -2,7 +2,7 @@
 title: Epilog Fusion Edge 24
 description: Epilog Fusion Edge 24 er CO₂-leysir til skurðar og leturgröfturs. Hann hentar meðal
   annars fyrir líkanagerð, skilti og flata hluti sem eru settir saman.
-published: false
+published: true
 category: laser
 quantity: 1
 modelConfirmed: true

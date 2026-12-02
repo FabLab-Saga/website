@@ -6,7 +6,7 @@ published: true
 hero:
   lead: Fab Lab SAGA er ný sköpunar- og tæknismiðja sem er að rísa í Sögu og verður hún fyrsta háskóla
     Fab Lab sinnar tegundar á Íslandi.
-  opening: "[Opnunardagur]"
+  opening: bráðlega
 about:
   title: Um smiðjuna
   paragraphs:
@@ -39,8 +39,6 @@ news:
   featured:
     - collection: news
       entry: opnun
-    - collection: courses
-      entry: namskeid
     - collection: news
       entry: frett
 partners:

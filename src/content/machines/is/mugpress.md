@@ -1,7 +1,7 @@
 ---
 title: Cricut Mug Press
 description: "[Lýsing tækis]"
-published: false
+published: true
 category: hitapressur
 quantity: 1
 modelConfirmed: true

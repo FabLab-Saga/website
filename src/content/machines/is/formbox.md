@@ -1,7 +1,7 @@
 ---
 title: Mayku FormBox
 description: "[Lýsing tækis]"
-published: false
+published: true
 category: formmotun
 quantity: 1
 modelConfirmed: true

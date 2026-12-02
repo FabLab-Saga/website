@@ -2,7 +2,7 @@
 //
 // Inlined right after the wall so the first deal happens before first paint, and
 // re-run by the ClientRouter each time the homepage is swapped in
-// (data-astro-rerun). Only the decorative cells (.deco, aria-hidden) change:
+// (data-astro-rerun). Only the decorative cells (.deco) change:
 // shape, turn and colour, re-dealt by the mural's rules. Photo tiles, labels,
 // links and reading order are never touched. Without JS the wall stays as built.
 //
@@ -29,7 +29,13 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const rnd = (a) => a[Math.floor(Math.random() * a.length)];
 
-  const cells = [...wall.querySelectorAll('.deco')].map((el) => {
+  const cells = [...wall.querySelectorAll('.deco')].map((decoration, index) => {
+    // Without JS the shapes are just decoration; with JS each turn is a native button.
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.className = decoration.className;
+    el.setAttribute('aria-label', wall.dataset.turnLabel.replace('{n}', String(index + 1)));
+    decoration.replaceWith(el);
     const cls = SHAPES.find((c) => el.classList.contains(c)) || 'sq';
     const wide = el.classList.contains('w2');
     return {
@@ -140,6 +146,12 @@
   }
 
   // ---- pointer: tap to turn, drag to spin ------------------------------------
+  // A keyboard or assistive-technology activation sends click without a pointer count.
+  on(wall, 'click', (e) => {
+    if (e.detail !== 0) return;
+    const c = cells.find(x => x.el === e.target);
+    if (c) { const step = c.wide ? 180 : 90; turn(c, Math.round(c.a / step) * step + step); }
+  });
   let drag = null;
   on(wall, 'pointerdown', (e) => {
     const el = e.target.closest('.deco');
