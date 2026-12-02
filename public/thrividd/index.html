@@ -10,6 +10,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/Bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<noscript><style>.skip,#tools,#loading,#c{display:none!important}</style></noscript>
 <script type="importmap">
 { "imports": {
   "three": "./vendor/three/three.module.js",
@@ -106,8 +107,8 @@
     <h1>Fab Lab SAGA</h1>
     <p class="lede">Smiðjan í Sögu við Hagatorg. Þessi vafri getur ekki sýnt þrívíða líkanið, svo hér er yfirlitsmynd af smiðjunni og allur tækjakosturinn.</p>
     <figure class="fb-fig"><img src="img/yfirsyn.webp" alt="Yfirlitsmynd af Fab Lab SAGA án lofts: vinnuborð í miðju, laserrými, prentstöð og fræsirými." width="1600" height="900"></figure>
-    <h2>Tækjakostur</h2>
-    <div id="fbGroups"></div>
+    <h2 id="fbTitle">Tækjakostur</h2>
+    <div id="fbGroups" tabindex="-1"></div>
   </main>
 </div>
 
