@@ -1,5 +1,5 @@
 ---
-title: "[Heiti viðburðar]"
+title: Dæmi um viðburð í smiðjunni
 description: "[Lýsing fréttar]"
 published: false
 date: "[Dagsetning]"

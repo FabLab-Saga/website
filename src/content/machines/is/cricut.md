@@ -1,7 +1,7 @@
 ---
 title: Cricut Maker
 description: "[Lýsing tækis]"
-published: false
+published: true
 category: skurdur
 quantity: 1
 modelConfirmed: true

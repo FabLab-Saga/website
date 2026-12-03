@@ -6,7 +6,6 @@ import { jsonSchemas } from '../src/lib/content-model.mjs';
 
 const js = await readFile('public/admin/preview/preview.js', 'utf8');
 const html = await readFile('public/admin/index.html', 'utf8');
-const css = await readFile('src/styles/a.css', 'utf8');
 const identity = await readFile('src/lib/identity.ts', 'utf8');
 const props = (schema) => Object.keys(schema.properties);
 
@@ -37,9 +36,5 @@ for (const id of order) {
   const [, shape, colour] = identity.match(new RegExp(`\\b${id}: \\{ shape: '([\\w-]+)', colour: '(\\w+)' \\}`));
   assert.match(js, new RegExp(`\\b${id}: \\['${shape}', '${colour}'\\]`), `categoryStyle.${id}`);
 }
-for (const [, name, hex] of js.match(/palette = \{([^}]+)\}/)[1].matchAll(/(\w+): '(#[0-9A-Fa-f]{6})'/g)) {
-  const m = css.match(new RegExp(`--${name}:\\s*(#[0-9A-Fa-f]{3,6})\\b`));
-  const token = m[1].length === 4 ? '#' + [...m[1].slice(1)].map(c => c + c).join('') : m[1];
-  assert.equal(hex.toLowerCase(), token.toLowerCase(), `palette.${name}`);
-}
-console.log(`PASS: ${templates.length} preview templates, ${fields} field reads, ${used.size} site labels, identity and palette match.`);
+assert.doesNotMatch(js, /feComponentTransfer|filter:url\(#tone-/i, 'wall preview uses upload colours');
+console.log(`PASS: ${templates.length} preview templates, ${fields} field reads, ${used.size} site labels, category identities match.`);

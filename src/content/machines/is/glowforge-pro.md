@@ -1,7 +1,7 @@
 ---
 title: Glowforge Pro HD
 description: "[Lýsing tækis]"
-published: false
+published: true
 category: laser
 quantity: 2
 modelConfirmed: true

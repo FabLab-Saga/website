@@ -1,7 +1,7 @@
 ---
 title: Roland monoFab SRM-20
 description: "[Lýsing tækis]"
-published: false
+published: true
 category: rafeinda
 quantity: 2
 modelConfirmed: true

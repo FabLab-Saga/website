@@ -54,6 +54,10 @@ collections:
             required: true
             widget: object
             fields:
+              - name: wallTurn
+                label: Snúa formi á veggnum ({n})
+                required: true
+                widget: string
               - name: skip
                 label: Hoppa í efni
                 required: true
@@ -309,6 +313,13 @@ collections:
                 label: Heiti
                 required: true
                 widget: string
+              - name: logo
+                label: Slóð að merki
+                required: false
+                widget: string
+                pattern:
+                  - ^\/brand\/[a-z0-9-]+\.(svg|png)$
+                  - Athugaðu snið gildisins.
   - name: pages
     label: Síður
     folder: src/content/pages/is

@@ -1,10 +1,10 @@
 ---
-title: Overlock-vél [gerð]
+title: Overlock-vél Brother Lock M343D
 description: "[Lýsing tækis]"
-published: false
+published: true
 category: textill
 quantity: 1
-modelConfirmed: false
+modelConfirmed: true
 location: Textílhorn
 specs: []
 policy: "[Reglur um aðgang, bókun og notkun]"

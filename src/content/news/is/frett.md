@@ -1,5 +1,5 @@
 ---
-title: "[Fyrirsögn fréttar]"
+title: Dæmi um frétt um þrívíddarprentun
 description: "[Lýsing fréttar]"
 published: false
 date: "[Dagsetning]"

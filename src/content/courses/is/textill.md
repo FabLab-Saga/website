@@ -1,5 +1,5 @@
 ---
-title: "[Heiti námskeiðs]"
+title: Dæmi um textílnámskeið
 description: "[Lýsing á efni kynningar og því sem þátttakendur fá að prófa]"
 published: false
 date: "[Dagsetning]"

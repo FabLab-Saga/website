@@ -1,0 +1,6 @@
+---
+import { getEntry } from 'astro:content';
+import { url } from '../lib/paths';
+const site = (await getEntry('site', 'is'))!.data;
+---
+<ul class="partner-logos">{site.partners.map(partner => <li>{partner.logo ? <img src={url(partner.logo)} alt={partner.name} loading="lazy" /> : <span>{partner.name}</span>}</li>)}</ul>

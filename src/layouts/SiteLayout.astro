@@ -42,7 +42,7 @@ const s = (await getEntry('site', 'is'))!.data;
     <div class="foot-band" aria-hidden="true">{footerBand.map(([shape, colour]) => <span class:list={['deco',shape,`c-${colour}`]} />)}</div>
     <div class="foot-grid">
       <div class="foot-brand"><Logo label={s.labels.logo} /><p class="foot-name">{s.visit.location}<br />{s.footer.institution}</p></div>
-      <p>{s.labels.email}: {s.visit.email}<br />{s.labels.phone}: {s.visit.phone}</p>
+      <p>{s.labels.email}: {s.visit.email}{!s.visit.phone.trim().startsWith('[') && <><br />{s.labels.phone}: {s.visit.phone}</>}</p>
       <ul class="foot-partners">{s.partners.map((p) => <li>{p.name}</li>)}</ul>
       <p class="foot-note">{s.footer.imageNote}</p>
     </div>

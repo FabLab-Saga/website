@@ -15,6 +15,7 @@ nav:
   - label: Heimsókn
     href: /heimsokn/
 labels:
+  wallTurn: 'Snúa formi {n}'
   skip: Fara beint í efni
   nav: Aðalvalmynd
   menu: Valmynd
@@ -24,7 +25,7 @@ labels:
   hours: Opnunartími
   where: Hvar
   access: Aðgangur
-  contact: Hafa samband
+  contact: Almennar fyrirspurnir
   email: Netfang
   phone: Sími
   opens: Opnar
@@ -63,11 +64,11 @@ labels:
   requirements: Forkröfur
   courseBack: Öll námskeið
 visit:
-  hours: '[Opnunartími]'
+  hours: Óákveðinn
   location: Saga, Hagatorg 1, 107 Reykjavík
   access: '[Hverjir hafa aðgang]'
   accessDraft: true
-  email: '[netfang]@hi.is'
+  email: fablabsaga@hi.is
   phone: '[Sími]'
   more:
     label: Nánar um heimsókn
@@ -77,7 +78,14 @@ footer:
   imageNote: Myndirnar eru tölvugerðar myndir af smiðjunni.
 partners:
   - name: Háskóli Íslands
+    logo: /brand/hi-logo-blatt.svg
   - name: Menntavísindasvið HÍ
+    logo: /brand/menntavisindasvid.png
   - name: Verkfræði- og náttúruvísindasvið HÍ
+    logo: /brand/verkfraedi-natturuvisindasvid.png
+  - name: Reykjavíkurborg
+    logo: /brand/reykjavik.svg
   - name: Mixtúra, sköpunar- og tækniver skóla- og frístundasviðs Reykjavíkurborgar
+    logo: /brand/mixtura.png
   - name: Fab Lab Ísland
+    logo: /brand/fab-lab-island.png

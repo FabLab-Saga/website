@@ -1,10 +1,10 @@
 ---
-title: Brother saumavél [gerð]
+title: Brother saumavél SE600
 description: "[Lýsing tækis]"
-published: false
+published: true
 category: textill
 quantity: 1
-modelConfirmed: false
+modelConfirmed: true
 location: Textílhorn
 specs: []
 policy: "[Reglur um aðgang, bókun og notkun]"

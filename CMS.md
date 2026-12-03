@@ -20,7 +20,7 @@ Some limits keep pages calm:
 - Machine pages show at most six short spec rows, five checklist items and three related machines.
 - Policies stay visibly marked **Drög** (draft) until lab policy is approved.
 - Uploads are raster images in `src/assets/uploads/`, converted to WebP, at most 2048 × 2048 px and 2 MB, and each needs alt text.
-- Category photos on the homepage wall are toned automatically at build time (`npm run tone`, `scripts/mural-tone.mjs`): ink → the category's existing colour → paper. Replacing a category photo is enough. There's no extra field, and other uses of the photo keep the original.
+- The four category photos on the homepage wall use the uploaded colours. Only the surrounding shapes use the category palette.
 - Images that stand in for a real photo carry the **Bráðabirgðamynd** checkbox; the site never shows it, the **Bráðabirgðamyndir** filter in each collection list finds them, and `npm run placeholders` lists those images and every `[bracketed]` text still waiting for content.
 - Markdown is limited to prose, headings, lists, emphasis and links. Raw HTML, tables and inline images fail the build.
 
@@ -41,9 +41,9 @@ The pane beside the editor shows the entry as it will look on the site: same sty
 - `src/pages/admin/preview/site.css.ts` serves `src/styles/a.css` at the stable URL `admin/preview/site.css`, with the font URL resolved by the build, so hashed asset names and the base path (`/`, `/website/`, `/fablab-saga/v3/`) don't matter.
 - Labels, category names and machine titles come from the other entries through Sveltia's `getCollection`, so the preview uses the same copy as the site.
 
-Each template names the page it copies (`news · src/pages/frettir/[news].astro`). **When you change a page's markup or classes, make the same change in its template.** `npm test` runs `scripts/check-cms-preview.mjs`, which fails if a collection has no template, a template reads a field the schema doesn't have, a site label is missing, or the copied category identity or palette drifts from `src/lib/identity.ts` and `a.css`. It can't see layout drift; compare the preview with the built page after a layout change.
+Each template names the page it copies (`news · src/pages/frettir/[news].astro`). **When you change a page's markup or classes, make the same change in its template.** `npm test` runs `scripts/check-cms-preview.mjs`, which fails if a collection has no template, a template reads a field the schema doesn't have, a site label is missing, or the copied category identity drifts from `src/lib/identity.ts`. It can't see layout drift; compare the preview with the built page after a layout change.
 
-Two places are approximations: the homepage wall photos are toned in the browser with an SVG filter (the site uses build-time tones from `scripts/mural-tone.mjs`), and the wall shows its as-built arrangement. The pane is narrower than a desktop window, so it shows the site's narrow-screen layout.
+The preview shows the wall in its initial arrangement and uses the same unfiltered images as the site. The narrower pane shows the narrow-screen layout.
 
 ## Editing locally
 

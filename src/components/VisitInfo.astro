@@ -8,6 +8,6 @@ const { more = false } = Astro.props;
 <dl class="info">
   <div><dt>{s.labels.hours}</dt><dd>{s.visit.hours}</dd></div>
   <div><dt>{s.labels.where}</dt><dd>{s.visit.location}</dd></div>
-  <div><dt>{s.labels.access}{s.visit.accessDraft && <span class="meta inline-draft"> · {s.labels.draft}</span>}</dt><dd>{s.visit.access}</dd></div>
-  <div><dt>{s.labels.contact}</dt><dd>{s.visit.email}<br />{s.visit.phone}</dd>{more && <dd class="visit-more"><a href={url(s.visit.more.href)}>{s.visit.more.label} <span aria-hidden="true">→</span></a></dd>}</div>
+  {!s.visit.access.trim().startsWith('[') && <div><dt>{s.labels.access}{s.visit.accessDraft && <span class="meta inline-draft"> · {s.labels.draft}</span>}</dt><dd>{s.visit.access}</dd></div>}
+  <div><dt>{s.labels.contact}</dt><dd>{s.visit.email}{!s.visit.phone.trim().startsWith('[') && <><br />{s.visit.phone}</>}</dd>{more && <dd class="visit-more"><a href={url(s.visit.more.href)}>{s.visit.more.label} <span aria-hidden="true">→</span></a></dd>}</div>
 </dl>

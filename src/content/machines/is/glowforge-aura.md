@@ -1,7 +1,7 @@
 ---
 title: Glowforge Aura
 description: "[Lýsing tækis]"
-published: false
+published: true
 category: laser
 quantity: 1
 modelConfirmed: true

@@ -1,22 +1,22 @@
 ---
 title: Heimsókn
-description: Hér verða upplýsingar um opnunartíma, aðgang og leiðina í smiðjuna.
+description: Fab Lab SAGA opnar bráðlega í Sögu við Hagatorg.
 published: true
 image:
   src: /src/assets/uploads/yfirsyn.webp
   alt: Yfirlitsmynd af vinnusal smiðjunnar ofan frá, með borðum, glerveggjum og bókahillum.
   placeholder: true
 blocks:
-  - title: Hvar í Sögu?
-    text: "[Hæð, herbergisnúmer og inngangur]"
+  - title: Inngangur
+    text: Gengið er inn um atríum Sögu. Inngangurinn að smiðjunni er inni í húsinu, á jarðhæð.
     draft: false
   - title: Að fá aðgang
     text: "[Hvernig óskað er eftir aðgangi og hvaða kynningu þarf að ljúka]"
     draft: true
-  - title: Leiðin hingað
-    text: "[Göngu- og hjólaleiðir, almenningssamgöngur og bílastæði]"
+  - title: Með strætó
+    text: Strætóleiðir 1, 3, 6, 11, 12 og 55 stoppa í nágrenni Sögu.
     draft: false
   - title: Aðgengi
-    text: "[Aðgengilegur inngangur, lyfta og leið að smiðjunni]"
+    text: Inngangurinn um atríum Sögu er þrepalaus.
     draft: false
 ---

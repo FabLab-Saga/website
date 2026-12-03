@@ -36,13 +36,11 @@ for (const machine of entries.machines) {
   assert(machine.data.specs.length <= 4 && machine.data.checklist.length <= 5);
   for (const id of machine.data.related) assert(id !== machine.id && entries.machines.some(m=>m.id === id), `Unknown related machine: ${machine.id}/${id}`);
 }
-// Inventory provenance: SagaModel/MACHINES.md rows EasyPress and LOKLiK explicitly
-// call generation/model unknown or assumed. Render stand-ins are not installation proof.
-for(const [id,title,quantity] of [['easypress','Cricut EasyPress [gerð]',2],['loklik','LOKLiK hitapressa [gerð]',1]]) {
+// Inventory provenance: render stand-ins are not installation proof.
+// Models confirmed by Magnús on 2026-12-02: EasyPress 2, LOKLiK ImPress Auto 2-Smart.
+for (const [id,title,quantity] of [['easypress','Cricut EasyPress 2',2],['loklik','LOKLiK ImPress Auto 2-Smart',1]]) {
   const {data}=entries.machines.find(m=>m.id===id);
-  assert.equal(data.modelConfirmed,false,`${id}: inventory marks exact model unconfirmed`);
-  assert.equal(data.title,title);assert.equal(data.quantity,quantity);assert.equal(data.category,'hitapressur');
-  assert.match(data.source,/óstaðfest/i);
+  assert.equal(data.modelConfirmed,true);assert.equal(data.title,title);assert.equal(data.quantity,quantity);assert.equal(data.category,'hitapressur');
 }
 for (const project of entries.projects) for (const id of project.data.machines) assert(entries.machines.some(m=>m.id===id), `Unknown project machine: ${id}`);
 const exampleProject=entries.projects.find(p=>p.id==='verkefni').data;

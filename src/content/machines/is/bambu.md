@@ -1,7 +1,7 @@
 ---
 title: Bambu Lab P2S
 description: "[Lýsing tækis]"
-published: false
+published: true
 category: prent
 quantity: 1
 modelConfirmed: true

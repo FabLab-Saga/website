@@ -1,10 +1,10 @@
 ---
-title: Handskanni [gerð]
+title: Creality CR-Scan Lizard
 description: "[Lýsing tækis]"
-published: false
+published: true
 category: skanni
 quantity: 1
-modelConfirmed: false
+modelConfirmed: true
 location: Skurðarhorn
 specs: []
 policy: "[Reglur um aðgang, bókun og notkun]"

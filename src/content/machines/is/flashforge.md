@@ -1,10 +1,10 @@
 ---
-title: Flashforge [gerð]
+title: Flashforge Finder
 description: "[Lýsing tækis]"
-published: false
+published: true
 category: prent
 quantity: 1
-modelConfirmed: false
+modelConfirmed: true
 location: Prentstöð
 specs: []
 policy: "[Reglur um aðgang, bókun og notkun]"

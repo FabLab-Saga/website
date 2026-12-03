@@ -1,10 +1,10 @@
 ---
 title: Brother útsaumsvél SE600
 description: '[Lýsing tækis]'
-published: false
+published: true
 category: textill
 quantity: 1
-modelConfirmed: false
+modelConfirmed: true
 location: Textílhorn
 image:
   src: /src/assets/uploads/brother-utsaumsvel.webp

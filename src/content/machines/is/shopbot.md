@@ -3,7 +3,7 @@ title: ShopBot PRSalpha
 description: ShopBot PRSalpha er stór CNC-fræsari fyrir plötuefni og þrívíða vinnslu. Hann nýtist
   til að skera út hluti, fræsa vasa og búa til mót; nákvæm borðstærð uppsetta tækisins er enn til
   staðfestingar.
-published: false
+published: true
 category: fraesi
 quantity: 1
 modelConfirmed: true
