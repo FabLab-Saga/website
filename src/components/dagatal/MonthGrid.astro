@@ -1,13 +1,14 @@
 ---
 // Month grids for the calendar. Every month in range is rendered; a small script shows one at a time.
-import { occurrences, holidayOn, isoWeek, addDays, dow, ymd, daysIn, MONTHS, DOW_SHORT, type CalEvent, type Category } from '../../lib/dagatal/calendar';
-interface Props { events: CalEvent[]; cats: Category[]; months: [number, number][]; initial: string; editor?: boolean }
-const { events, cats, months, initial, editor = false } = Astro.props;
+import { occurrences, holidayOn, closureOn, type Closure, isoWeek, addDays, dow, ymd, daysIn, MONTHS, DOW_SHORT, type CalEvent, type Category } from '../../lib/dagatal/calendar';
+interface Props { events: CalEvent[]; cats: Category[]; closures?: Closure[]; months: [number, number][]; initial: string; editor?: boolean }
+const { events, cats, closures = [], months, initial, editor = false } = Astro.props;
 const catById = Object.fromEntries(cats.map((c) => [c.id, c]));
 const first = ymd(months[0][0], months[0][1], 1);
 const [ly, lm] = months[months.length - 1];
 const last = ymd(ly, lm, daysIn(ly, lm));
-const occ = occurrences(events, addDays(first, -7), addDays(last, 7));
+const occ = occurrences(events, addDays(first, -7), addDays(last, 7), closures);
+const dayNote = (d: string) => holidayOn(d)?.name ?? (closureOn(closures, d) ? (closureOn(closures, d)!.reason || 'Lokað') : undefined);
 const byDay = new Map<string, typeof occ>();
 for (const o of occ) for (let d = o.date; d <= o.endDate; d = addDays(d, 1)) { if (!byDay.has(d)) byDay.set(d, []); byDay.get(d)!.push(o); }
 const weeksOf = (y: number, m: number) => {
@@ -41,11 +42,11 @@ const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
           <thead><tr><th class="wk" scope="col"><abbr title="Vika">V</abbr></th>{DOW_SHORT.map((d) => <th scope="col">{d}</th>)}</tr></thead>
           <tbody>{weeksOf(y, m).map((row) => (
             <tr><th class="wk" scope="row">{isoWeek(row[0])}</th>{row.map((d) => {
-              const hol = holidayOn(d); const list = byDay.get(d) || []; const out = Number(d.slice(5, 7)) - 1 !== m;
+              const hol = dayNote(d); const list = byDay.get(d) || []; const out = Number(d.slice(5, 7)) - 1 !== m;
               return (
                 <td class:list={['day', { out, hol: !!hol, wkend: dow(d) > 4 }]}>
                   <span class="dn">{Number(d.slice(8))}</span>
-                  {hol && <span class="holname">{hol.name}</span>}
+                  {hol && <span class="holname">{hol}</span>}
                   <ul class="evs">{list.map((o) => { const c = catById[o.ev.cat]; return (
                     <li class:list={['ev', { multi: o.date !== o.endDate, cont: o.date !== d && dow(d) !== 0, internal: c.internal }]} data-cat={c.id} title={c.internal ? `${o.ev.title} (innra)` : undefined}>
                       <span class:list={['mk', c.shape, `c-${c.colour}`, { hollow: c.internal }]} aria-hidden="true" />
@@ -55,11 +56,11 @@ const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
                 </td>);
             })}</tr>))}</tbody>
         </table>
-        <ol class="agenda" data-part="agenda" hidden>{monthDays.filter((d) => byDay.get(d)?.length || holidayOn(d)).map((d) => {
-          const hol = holidayOn(d);
+        <ol class="agenda" data-part="agenda" hidden>{monthDays.filter((d) => byDay.get(d)?.length || dayNote(d)).map((d) => {
+          const hol = dayNote(d);
           return (
             <li class="a-day">
-              <h3><span class="a-dow">{DOW_SHORT[dow(d)]}</span> {Number(d.slice(8))}. {MONTHS[m]}{hol && <span class="holname"> · {hol.name}</span>}</h3>
+              <h3><span class="a-dow">{DOW_SHORT[dow(d)]}</span> {Number(d.slice(8))}. {MONTHS[m]}{hol && <span class="holname"> · {hol}</span>}</h3>
               <ul>{(byDay.get(d) || []).map((o) => { const c = catById[o.ev.cat]; return (
                 <li class="a-ev">
                   <span class="a-time">{o.ev.allDay ? 'Allan daginn' : `${o.ev.from}–${o.ev.to}`}</span>

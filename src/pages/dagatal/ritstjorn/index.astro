@@ -3,9 +3,9 @@
 // from the private repo with the editor's GitHub sign-in and saves each change as a commit.
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 import MonthGrid from '../../../components/dagatal/MonthGrid.astro';
-import { loadAll } from '../../../lib/dagatal/data';
+import { loadAll } from '../../../lib/dagatal/data.mjs';
 import '../../../styles/dagatal.css';
-const { events, cats } = loadAll();
+const { events, cats, closures } = loadAll();
 const months: [number, number][] = [[2026, 11], ...Array.from({ length: 12 }, (_, m) => [2027, m] as [number, number])];
 const ev = events.find((e) => e.id === 'swnlvcsm543v7qxlewom')!;
 ---
@@ -30,7 +30,7 @@ const ev = events.find((e) => e.id === 'swnlvcsm543v7qxlewom')!;
       <p class="ed-note"><span class="mk sq hollow" aria-hidden="true" /> Innri flokkar birtast aðeins hér, aldrei á vefnum eða í áskrift.</p>
       <button type="button" class="btn">Breyta flokkum</button>
     </aside>
-    <div class="ed-main"><MonthGrid events={events} cats={cats} months={months} initial="2027-01" editor /></div>
+    <div class="ed-main"><MonthGrid events={events} cats={cats} closures={closures} months={months} initial="2027-01" editor /></div>
     <aside class="ed-panel" aria-label="Breyta viðburði">
       <h2>Breyta viðburði</h2>
       <label>Heiti<input type="text" value={ev.title} /></label>

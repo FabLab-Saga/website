@@ -69,8 +69,12 @@ export const holidayOn = (d: string) => icelandicHolidays(yearOf(d)).get(d);
 
 // A repeating occurrence is dropped on any public holiday, including the whole of
 // Aðfangadagur and Gamlársdagur (Magnús 2026-12-08: "We will not open for Aðfangadagur and Gamlársdagur").
-export function skippedForHoliday(ev: CalEvent, d: string) {
-  return !!ev.repeat?.skipHolidays && !!holidayOn(d);
+export type Closure = { start: string; end: string; reason?: string };
+export const closureOn = (closures: Closure[], d: string) => closures.find((c) => c.start <= d && d <= c.end);
+// Closures (closures.json) are a property of the day, like holidays: they drop repeating
+// occurrences that skip holidays; one-off events stay.
+export function skippedForHoliday(ev: CalEvent, d: string, closures: Closure[] = []) {
+  return !!ev.repeat?.skipHolidays && (!!holidayOn(d) || !!closureOn(closures, d));
 }
 
 function nthOf(s: string) { const n = Math.ceil(dayOf(s) / 7); return n === 5 ? -1 : n; }
@@ -104,11 +108,11 @@ export function rawStarts(ev: CalEvent, from: string, to: string): string[] {
   return out;
 }
 
-export function occurrences(events: CalEvent[], from: string, to: string): Occurrence[] {
+export function occurrences(events: CalEvent[], from: string, to: string, closures: Closure[] = []): Occurrence[] {
   const out: Occurrence[] = [];
   for (const ev of events) {
     const span = diffDays(ev.start, ev.end);
-    for (const d of rawStarts(ev, from, to)) if (!skippedForHoliday(ev, d)) out.push({ ev, date: d, endDate: addDays(d, span) });
+    for (const d of rawStarts(ev, from, to)) if (!skippedForHoliday(ev, d, closures)) out.push({ ev, date: d, endDate: addDays(d, span) });
   }
   return out.sort((a, b) => a.date.localeCompare(b.date) || (a.ev.allDay === b.ev.allDay ? a.ev.from.localeCompare(b.ev.from) : a.ev.allDay ? -1 : 1));
 }

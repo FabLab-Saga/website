@@ -2,7 +2,7 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import MonthGrid from '../../components/dagatal/MonthGrid.astro';
-import { loadAll } from '../../lib/dagatal/data';
+import { loadAll } from '../../lib/dagatal/data.mjs';
 import { publicOnly, feedSlug } from '../../lib/dagatal/calendar';
 import '../../styles/dagatal.css';
 const all = loadAll();
@@ -13,7 +13,7 @@ const feed = (name: string) => `webcal://fablabsaga.hi.is/dagatal/${name}.ics`;
 <SiteLayout title="Dagatal · Fab Lab SAGA" description="Opnunartímar, námskeið og viðburðir í Fab Lab Sögu.">
   <PageIntro title="Dagatal" description="Opnunartímar, námskeið og viðburðir í Fab Lab Sögu." composition />
   <section class="content-section cal-wrap" aria-label="Dagatal">
-    <MonthGrid events={events} cats={cats} months={months} initial="2027-01" />
+    <MonthGrid events={events} cats={cats} closures={all.closures} months={months} initial="2027-01" />
   </section>
   <section class="content-section" aria-labelledby="h-sub">
     <div class="section-title"><h2 id="h-sub">Áskrift</h2></div>
