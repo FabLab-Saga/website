@@ -1,0 +1,50 @@
+---
+// MOCKUP of the signed-in editor. Static: the real editor loads data client-side
+// from the private repo with the editor's GitHub sign-in and saves each change as a commit.
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import MonthGrid from '../../../components/dagatal/MonthGrid.astro';
+import { loadAll } from '../../../lib/dagatal/data';
+import '../../../styles/dagatal.css';
+const { events, cats } = loadAll();
+const months: [number, number][] = [[2026, 11], ...Array.from({ length: 12 }, (_, m) => [2027, m] as [number, number])];
+const ev = events.find((e) => e.id === 'swnlvcsm543v7qxlewom')!;
+---
+<SiteLayout title="Ritstjórn dagatals · Fab Lab SAGA" description="Ritstjórn dagatals" class="ed-body">
+  <section class="content-section ed-head">
+    <div class="ed-top">
+      <h1>Dagatal · ritstjórn</h1>
+      <p class="ed-user">Skráð inn sem <strong>MagnusPetursson</strong> · <a href="#">Skrá út</a></p>
+    </div>
+    <div class="ed-actions">
+      <button type="button" class="btn primary">+ Nýr viðburður</button>
+      <span class="ed-hint">Dragðu yfir daga til að búa til viðburð · dragðu viðburð til að færa hann · N nýr · / leita</span>
+      <span class="ed-sync">Vistað · 10:52</span>
+    </div>
+  </section>
+  <div class="ed-layout">
+    <aside class="ed-side" aria-label="Flokkar">
+      <h2>Flokkar</h2>
+      <ul class="ed-cats">{cats.map((c) => (
+        <li><label><input type="checkbox" checked /><span class:list={['mk', c.shape, `c-${c.colour}`, { hollow: c.internal }]} aria-hidden="true" />{c.name}{c.internal && <span class="tag">Innra</span>}</label></li>
+      ))}</ul>
+      <p class="ed-note"><span class="mk sq hollow" aria-hidden="true" /> Innri flokkar birtast aðeins hér, aldrei á vefnum eða í áskrift.</p>
+      <button type="button" class="btn">Breyta flokkum</button>
+    </aside>
+    <div class="ed-main"><MonthGrid events={events} cats={cats} months={months} initial="2027-01" editor /></div>
+    <aside class="ed-panel" aria-label="Breyta viðburði">
+      <h2>Breyta viðburði</h2>
+      <label>Heiti<input type="text" value={ev.title} /></label>
+      <label>Flokkur<select><option>Fundur (innra)</option></select></label>
+      <div class="row"><label>Dagsetning<input type="date" value={ev.start} /></label></div>
+      <div class="row"><label>Frá<input type="time" value={ev.from} /></label><label>Til<input type="time" value={ev.to} /></label></div>
+      <label class="check"><input type="checkbox" /> Allan daginn</label>
+      <label>Endurtekning<select><option>Vikulega (miðvikudaga)</option></select></label>
+      <label>Til og með<input type="date" value={ev.repeat?.until} /></label>
+      <label class="check"><input type="checkbox" checked /> Sleppa almennum frídögum</label>
+      <label>Staðsetning<input type="text" value="" placeholder="Valfrjálst" /></label>
+      <label>Athugasemd<textarea rows="2" placeholder="Valfrjálst"></textarea></label>
+      <p class="ed-meta">Síðast breytt af MagnusPetursson · 8. des. 2026</p>
+      <div class="ed-btns"><button type="button" class="btn primary">Vista</button><button type="button" class="btn">Hætta við</button><button type="button" class="btn danger">Eyða…</button></div>
+    </aside>
+  </div>
+</SiteLayout>

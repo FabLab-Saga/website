@@ -11,3 +11,6 @@ evidence/**/cms-session.json
 evidence/caddy-*.json
 .DS_Store
 src/assets/toned/
+
+# private calendar data checkout (FabLab-Saga/dagatal-data)
+.dagatal-data

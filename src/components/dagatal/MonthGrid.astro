@@ -1,0 +1,108 @@
+---
+// Month grids for the calendar. Every month in range is rendered; a small script shows one at a time.
+import { occurrences, holidayOn, isoWeek, addDays, dow, ymd, daysIn, MONTHS, DOW_SHORT, type CalEvent, type Category } from '../../lib/dagatal/calendar';
+interface Props { events: CalEvent[]; cats: Category[]; months: [number, number][]; initial: string; editor?: boolean }
+const { events, cats, months, initial, editor = false } = Astro.props;
+const catById = Object.fromEntries(cats.map((c) => [c.id, c]));
+const first = ymd(months[0][0], months[0][1], 1);
+const [ly, lm] = months[months.length - 1];
+const last = ymd(ly, lm, daysIn(ly, lm));
+const occ = occurrences(events, addDays(first, -7), addDays(last, 7));
+const byDay = new Map<string, typeof occ>();
+for (const o of occ) for (let d = o.date; d <= o.endDate; d = addDays(d, 1)) { if (!byDay.has(d)) byDay.set(d, []); byDay.get(d)!.push(o); }
+const weeksOf = (y: number, m: number) => {
+  const start = addDays(ymd(y, m, 1), -dow(ymd(y, m, 1)));
+  const end = ymd(y, m, daysIn(y, m));
+  const rows: string[][] = [];
+  for (let d = start; d <= end; d = addDays(d, 7)) rows.push(Array.from({ length: 7 }, (_, i) => addDays(d, i)));
+  return rows;
+};
+const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
+---
+<div class="cal" data-cal data-initial={initial}>
+  <div class="cal-bar">
+    <div class="cal-nav">
+      <button type="button" class="cal-step" data-step="-1" aria-label="Fyrri mánuður">←</button>
+      <button type="button" class="cal-step" data-step="1" aria-label="Næsti mánuður">→</button>
+      <button type="button" class="cal-today" data-today>Í dag</button>
+    </div>
+    <div class="cal-views" role="group" aria-label="Sýn">
+      <button type="button" data-view="month" aria-pressed="true">Mánuður</button>
+      <button type="button" data-view="agenda" aria-pressed="false">Dagskrá</button>
+    </div>
+  </div>
+  {months.map(([y, m]) => {
+    const key = `${y}-${String(m + 1).padStart(2, '0')}`;
+    const monthDays = Array.from({ length: daysIn(y, m) }, (_, i) => ymd(y, m, i + 1));
+    return (
+      <div class="cal-month" role="region" data-month={key} hidden={key !== initial} aria-labelledby={`h-${key}`}>
+        <h2 id={`h-${key}`} class="cal-title" aria-live="polite">{cap(MONTHS[m])} <span>{y}</span></h2>
+        <table class="grid" data-part="month">
+          <thead><tr><th class="wk" scope="col"><abbr title="Vika">V</abbr></th>{DOW_SHORT.map((d) => <th scope="col">{d}</th>)}</tr></thead>
+          <tbody>{weeksOf(y, m).map((row) => (
+            <tr><th class="wk" scope="row">{isoWeek(row[0])}</th>{row.map((d) => {
+              const hol = holidayOn(d); const list = byDay.get(d) || []; const out = Number(d.slice(5, 7)) - 1 !== m;
+              return (
+                <td class:list={['day', { out, hol: !!hol, wkend: dow(d) > 4 }]}>
+                  <span class="dn">{Number(d.slice(8))}</span>
+                  {hol && <span class="holname">{hol.name}</span>}
+                  <ul class="evs">{list.map((o) => { const c = catById[o.ev.cat]; return (
+                    <li class:list={['ev', { multi: o.date !== o.endDate, cont: o.date !== d && dow(d) !== 0, internal: c.internal }]} data-cat={c.id} title={c.internal ? `${o.ev.title} (innra)` : undefined}>
+                      <span class:list={['mk', c.shape, `c-${c.colour}`, { hollow: c.internal }]} aria-hidden="true" />
+                      {!o.ev.allDay && <time>{o.ev.from}</time>}
+                      <span class="t">{o.ev.title}</span>
+                    </li>); })}</ul>
+                </td>);
+            })}</tr>))}</tbody>
+        </table>
+        <ol class="agenda" data-part="agenda" hidden>{monthDays.filter((d) => byDay.get(d)?.length || holidayOn(d)).map((d) => {
+          const hol = holidayOn(d);
+          return (
+            <li class="a-day">
+              <h3><span class="a-dow">{DOW_SHORT[dow(d)]}</span> {Number(d.slice(8))}. {MONTHS[m]}{hol && <span class="holname"> · {hol.name}</span>}</h3>
+              <ul>{(byDay.get(d) || []).map((o) => { const c = catById[o.ev.cat]; return (
+                <li class="a-ev">
+                  <span class="a-time">{o.ev.allDay ? 'Allan daginn' : `${o.ev.from}–${o.ev.to}`}</span>
+                  <span class="a-t"><span class:list={['mk', c.shape, `c-${c.colour}`, { hollow: c.internal }]} aria-hidden="true" />{o.ev.title}</span>
+                  <span class="a-cat">{c.name}</span>
+                </li>); })}</ul>
+            </li>);
+        })}</ol>
+      </div>
+    );
+  })}
+</div>
+<script>
+  function init() {
+    for (const cal of document.querySelectorAll<HTMLElement>('[data-cal]')) {
+      if (cal.dataset.ready) continue; cal.dataset.ready = '1';
+      const months = [...cal.querySelectorAll<HTMLElement>('.cal-month')];
+      const keys = months.map((m) => m.dataset.month!);
+      const now = new Date(); const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+      let i = Math.max(0, keys.indexOf(keys.includes(today) ? today : cal.dataset.initial!));
+      let view = matchMedia('(max-width: 700px)').matches ? 'agenda' : 'month';
+      const show = () => {
+        months.forEach((m, k) => { m.hidden = k !== i; });
+        for (const p of cal.querySelectorAll<HTMLElement>('[data-part]')) p.hidden = p.dataset.part !== view;
+        for (const b of cal.querySelectorAll<HTMLButtonElement>('[data-view]')) b.setAttribute('aria-pressed', String(b.dataset.view === view));
+        cal.querySelector<HTMLButtonElement>('[data-step="-1"]')!.disabled = i === 0;
+        cal.querySelector<HTMLButtonElement>('[data-step="1"]')!.disabled = i === months.length - 1;
+      };
+      cal.addEventListener('click', (e) => {
+        const b = (e.target as HTMLElement).closest('button'); if (!b) return;
+        if (b.dataset.step) i = Math.min(months.length - 1, Math.max(0, i + Number(b.dataset.step)));
+        if (b.dataset.view) view = b.dataset.view;
+        if (b.hasAttribute('data-today')) i = Math.max(0, keys.indexOf(today));
+        show();
+      });
+      cal.addEventListener('keydown', (e) => {
+        if ((e.target as HTMLElement).matches('input,select,textarea')) return;
+        if (e.key === 'ArrowLeft' && i > 0) { i--; show(); }
+        if (e.key === 'ArrowRight' && i < months.length - 1) { i++; show(); }
+      });
+      show();
+    }
+  }
+  init();
+  document.addEventListener('astro:page-load', init);
+</script>

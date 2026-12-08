@@ -1,0 +1,28 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import MonthGrid from '../../components/dagatal/MonthGrid.astro';
+import { loadAll } from '../../lib/dagatal/data';
+import { publicOnly, feedSlug } from '../../lib/dagatal/calendar';
+import '../../styles/dagatal.css';
+const all = loadAll();
+const { events, cats } = publicOnly(all.events, all.cats);
+const months: [number, number][] = [[2026, 11], ...Array.from({ length: 12 }, (_, m) => [2027, m] as [number, number])];
+const feed = (name: string) => `webcal://fablabsaga.hi.is/dagatal/${name}.ics`;
+---
+<SiteLayout title="Dagatal · Fab Lab SAGA" description="Opnunartímar, námskeið og viðburðir í Fab Lab Sögu.">
+  <PageIntro title="Dagatal" description="Opnunartímar, námskeið og viðburðir í Fab Lab Sögu." composition />
+  <section class="content-section cal-wrap" aria-label="Dagatal">
+    <MonthGrid events={events} cats={cats} months={months} initial="2027-01" />
+  </section>
+  <section class="content-section" aria-labelledby="h-sub">
+    <div class="section-title"><h2 id="h-sub">Áskrift</h2></div>
+    <div class="sub">
+      <p class="reading-text">Bættu dagatalinu við símann eða Outlook. Það uppfærist sjálfkrafa þegar við breytum dagskránni.</p>
+      <p><a class="sub-all" href={feed('fablab-saga')}>Allt dagatalið</a></p>
+      <ul class="sub-cats">{cats.map((c) => (
+        <li><a href={feed(feedSlug(c.name))}><span class:list={['mk', c.shape, `c-${c.colour}`]} aria-hidden="true" />{c.name}</a></li>
+      ))}</ul>
+    </div>
+  </section>
+</SiteLayout>
