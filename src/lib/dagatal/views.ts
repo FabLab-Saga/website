@@ -189,7 +189,7 @@ export function monthGrid(v: View, m = monthData(v)) {
         singles = list
           .filter((o) => o.date === o.endDate)
           .slice(0, v.editor ? undefined : 2 - spans[i].length);
-      rows += `<td id="cell-${d}" class="day${i > 4 ? ' wkend' : ''}" data-day="${d}">${note ? `<span class="holname"><i class="mk r-tl c-red"></i>${h(note)}</span>` : ''}<ul class="evs">`;
+      rows += `<td id="cell-${d}" class="day${i > 4 ? ' wkend' : ''}${note ? ' hol' : ''}" data-day="${d}">${note ? `<span class="holname">${h(note)}</span>` : ''}<ul class="evs">`;
       for (const o of singles) {
         const c = m.cat(o),
           body = `<span class="ev-clock">${marker(c)}${!o.ev.allDay ? ` <time>${h(o.ev.from)}</time>` : ''}</span> <span class="t">${h(o.ev.title)}</span>`;
@@ -213,7 +213,7 @@ export function agenda(v: View, m = monthData(v)) {
     const rows = list.filter((o) => o.date === d || d === m.first),
       ongoing = list.filter((o) => !rows.includes(o));
     if (!rows.length && !note && list.length <= 2) continue;
-    html += `<li class="a-day" id="d-${d}" tabindex="-1"><h3 ${d === v.now ? 'aria-current="date"' : ''}><span class="a-dow">${DOW_SHORT[dow(d)]}</span> ${shortDate(d)}</h3>${note ? `<p class="holname"><i class="mk r-tl c-red"></i>${h(note)}</p>` : ''}<ul>`;
+    html += `<li class="a-day${note ? ' hol' : ''}" id="d-${d}" tabindex="-1"><h3 ${d === v.now ? 'aria-current="date"' : ''}><span class="a-dow">${DOW_SHORT[dow(d)]}</span> ${shortDate(d)}</h3>${note ? `<p class="holname">${h(note)}</p>` : ''}<ul>`;
     for (const o of rows) {
       const e = o.ev,
         c = m.cat(o),

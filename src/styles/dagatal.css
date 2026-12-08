@@ -197,10 +197,15 @@
   line-height: 1.25;
   margin: 4px 0;
 }
-.holname .mk {
-  width: 8px;
-  height: 8px;
-  margin-right: 4px;
+/* Rauðir dagar: holidays and closures are a property of the whole day, so they mark the
+   cell (red top band), not an item. Red event markers are small shapes beside a time; a
+   repeating opening never shares a day with a holiday or closure. No text sits on red. */
+.day.hol {
+  box-shadow: inset 0 5px 0 var(--red);
+}
+.a-day.hol {
+  border-left: 5px solid var(--red);
+  padding-left: 10px;
 }
 .evs,
 .agenda,
