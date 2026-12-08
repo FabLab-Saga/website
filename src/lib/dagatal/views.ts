@@ -109,7 +109,7 @@ export function monthData(v: View) {
 }
 const eventKey = (o: Occurrence) => `e-${encodeURIComponent(o.ev.id)}-${o.date}`;
 function eventLink(v: View, o: Occurrence, c: Category, body: string, cls: string, href: string) {
-  const visible = cls === 'ev' && !o.ev.allDay ? `${o.ev.from} ${o.ev.title}` : o.ev.title;
+  const visible = cls === 'ev' && !o.ev.allDay ? `${o.ev.from}–${o.ev.to} ${o.ev.title}` : o.ev.title;
   const label = h(
     [
       visible,
@@ -192,7 +192,7 @@ export function monthGrid(v: View, m = monthData(v)) {
       rows += `<td id="cell-${d}" class="day${i > 4 ? ' wkend' : ''}${note ? ' hol' : ''}" data-day="${d}">${note ? `<span class="holname">${h(note)}</span>` : ''}<ul class="evs">`;
       for (const o of singles) {
         const c = m.cat(o),
-          body = `<span class="ev-clock">${marker(c)}${!o.ev.allDay ? ` <time>${h(o.ev.from)}</time>` : ''}</span> <span class="t">${h(o.ev.title)}</span>`;
+          body = `<span class="ev-clock">${marker(c)}${!o.ev.allDay ? ` <time>${h(o.ev.from)}<span class="ev-end">–${h(o.ev.to)}</span></time>` : ''}</span> <span class="t">${h(o.ev.title)}</span>`;
         rows += `<li>${eventLink(v, o, c, body, 'ev', (v.agendaURL ?? '') + '#' + eventKey(o))}</li>`;
       }
       rows += '</ul>';

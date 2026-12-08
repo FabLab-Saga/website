@@ -691,8 +691,6 @@
 }
 .a-end {
   display: block;
-  color: var(--ink2);
-  font-weight: 400;
 }
 .a-day:not(:target) .back-grid {
   display: none;
@@ -756,6 +754,10 @@
   }
   .ev time {
     margin-left: 2px;
+  }
+  /* Narrow cells: end time on its own line rather than dropped. */
+  .ev .ev-end {
+    display: block;
   }
   .ev .t {
     display: -webkit-box;
