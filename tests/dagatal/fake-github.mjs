@@ -13,7 +13,8 @@ export async function fakeGithub(context, origin) {
   const published = [];
   const blob = (value) => ({ value, sha: 'blob-' + ++sequence }),
     copy = () => snapshots.set(head, new Map(files));
-  const fixture = 'tests/dagatal/fixture/';
+  // DAGATAL_FAKE_DATA seeds the fake from another data checkout (local sandbox).
+  const fixture = process.env.DAGATAL_FAKE_DATA ? process.env.DAGATAL_FAKE_DATA.replace(/\/?$/, '/') : 'tests/dagatal/fixture/';
   for (const path of [
     'categories.json',
     'closures.json',

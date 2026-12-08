@@ -12,6 +12,7 @@
     "build:preview": "npm test && node scripts/clean-build.mjs && PREVIEW_BASE=/fablab-saga/v3/ astro build",
     "test": "node scripts/check-cms.mjs && node scripts/check-cms-preview.mjs && node scripts/check-content.mjs && node scripts/check-markdown.mjs && node --test tests/dagatal/*.test.mjs && node tests/dagatal/build-check.mjs",
     "test:dagatal:firefox": "node tests/dagatal/firefox.mjs",
+    "dagatal:sandbox": "node scripts/dagatal-sandbox.mjs",
     "placeholders": "node scripts/list-placeholders.mjs"
   },
   "dependencies": {
