@@ -19,6 +19,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # Private calendar data (FabLab-Saga/dagatal-data) via the "FabLab Saga Dagatal CI"
+      # GitHub App: short-lived token, contents read on that repo only.
+      - id: dagatal-token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ secrets.DAGATAL_APP_ID }}
+          private-key: ${{ secrets.DAGATAL_APP_PRIVATE_KEY }}
+          repositories: dagatal-data
+          permission-contents: read
+      - uses: actions/checkout@v4
+        with:
+          repository: FabLab-Saga/dagatal-data
+          token: ${{ steps.dagatal-token.outputs.token }}
+          path: .dagatal-data
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
