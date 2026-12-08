@@ -1,0 +1,21 @@
+{
+  "id": "allday-repeat",
+  "title": "Opið hús",
+  "cat": "lab",
+  "start": "2027-01-01",
+  "end": "2027-01-01",
+  "allDay": true,
+  "from": "",
+  "to": "",
+  "location": "",
+  "notes": "",
+  "repeat": {
+    "freq": "week",
+    "interval": 1,
+    "until": "2027-01-15",
+    "skipHolidays": true
+  },
+  "exdates": [],
+  "createdAt": 1780000000000,
+  "updatedAt": 1780000000000
+}

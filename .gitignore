@@ -14,3 +14,4 @@ src/assets/toned/
 
 # private calendar data checkout (FabLab-Saga/dagatal-data)
 .dagatal-data
+.dagatal-test/

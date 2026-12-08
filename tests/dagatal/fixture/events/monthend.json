@@ -1,0 +1,21 @@
+{
+  "id": "monthend",
+  "title": "Mánaðamót",
+  "cat": "lab",
+  "start": "2027-01-31",
+  "end": "2027-01-31",
+  "allDay": false,
+  "from": "10:00",
+  "to": "12:00",
+  "location": "",
+  "notes": "",
+  "repeat": {
+    "freq": "month",
+    "interval": 1,
+    "until": "2027-05-31",
+    "skipHolidays": true
+  },
+  "exdates": [],
+  "createdAt": 1780000000000,
+  "updatedAt": 1780000000000
+}

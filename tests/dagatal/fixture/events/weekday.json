@@ -1,0 +1,21 @@
+{
+  "id": "weekday",
+  "title": "Virkir dagar",
+  "cat": "lab",
+  "start": "2027-02-06",
+  "end": "2027-02-06",
+  "allDay": false,
+  "from": "10:00",
+  "to": "12:00",
+  "location": "",
+  "notes": "",
+  "repeat": {
+    "freq": "weekday",
+    "interval": 1,
+    "until": "2027-02-11",
+    "skipHolidays": true
+  },
+  "exdates": [],
+  "createdAt": 1780000000000,
+  "updatedAt": 1780000000000
+}

@@ -1,0 +1,20 @@
+{
+  "id": "open-ended",
+  "title": "Tæknikvöld",
+  "cat": "course",
+  "start": "2027-02-02",
+  "end": "2027-02-02",
+  "allDay": false,
+  "from": "10:00",
+  "to": "12:00",
+  "location": "",
+  "notes": "",
+  "repeat": {
+    "freq": "week",
+    "interval": 2,
+    "skipHolidays": true
+  },
+  "exdates": [],
+  "createdAt": 1780000000000,
+  "updatedAt": 1780000000000
+}

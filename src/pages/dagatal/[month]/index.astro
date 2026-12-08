@@ -1,0 +1,6 @@
+---
+import PublicCalendar from '../../../components/dagatal/PublicCalendar.astro';
+import { monthPaths } from '../../../lib/dagatal/public-data';
+export const getStaticPaths=monthPaths;
+---
+<PublicCalendar month={Astro.params.month} view="month" />

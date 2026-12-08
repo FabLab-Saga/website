@@ -1,0 +1,30 @@
+[
+  {
+    "id": "lab",
+    "name": "Opin smiðja",
+    "shape": "r-tl",
+    "colour": "green",
+    "internal": false
+  },
+  {
+    "id": "course",
+    "name": "Námskeið",
+    "shape": "circle",
+    "colour": "orange",
+    "internal": false
+  },
+  {
+    "id": "staff",
+    "name": "Innri mál",
+    "shape": "sq",
+    "colour": "ink",
+    "internal": true
+  },
+  {
+    "id": "private",
+    "name": "PRIVATE_CATEGORY_SENTINEL",
+    "shape": "sq",
+    "colour": "ink",
+    "internal": true
+  }
+]

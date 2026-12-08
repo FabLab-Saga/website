@@ -1,0 +1,16 @@
+{
+  "id": "course",
+  "title": "Hönnun og smíði með stafrænum verkfærum",
+  "cat": "course",
+  "start": "2027-01-04",
+  "end": "2027-01-04",
+  "allDay": false,
+  "from": "10:00",
+  "to": "12:00",
+  "location": "Smiðjan",
+  "notes": "",
+  "repeat": null,
+  "exdates": [],
+  "createdAt": 1780000000000,
+  "updatedAt": 1780000000000
+}

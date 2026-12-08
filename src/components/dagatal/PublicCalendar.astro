@@ -1,0 +1,52 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import PageIntro from '../PageIntro.astro';
+import {url} from '../../lib/paths';
+import {addDays,feedSlug} from '../../lib/dagatal/calendar';
+import {publicCalendar} from '../../lib/dagatal/public-data';
+import {agenda,monthGrid,monthTitle,marker,monthData,fullDate} from '../../lib/dagatal/views';
+import '../../styles/dagatal.css';
+interface Props {month?:string; view?:'month'|'agenda'}
+const {events,cats,closures,months,now,horizon}=publicCalendar();
+const {month=now.slice(0,7),view='month'}=Astro.props;
+const landing=!Astro.props.month;
+const link=(m:string,v:string)=>url(`/dagatal/${m}/${v==='agenda'?'dagskra/':''}`);
+const opts={key:month,events,cats,closures,now,agendaURL:link(month,'agenda'),monthURL:link(month,'month')};
+const m=monthData(opts),index=months.indexOf(month),feeds=[{name:'Allt dagatalið',slug:'fablab-saga',mk:''},...cats.map(c=>({name:c.name,slug:feedSlug(c.name),mk:marker(c)}))];
+const feed=(slug:string)=>`fablabsaga.hi.is/dagatal/${slug}.ics`;
+---
+<SiteLayout title="Dagatal · Fab Lab SAGA" description="Opnunartímar, námskeið og viðburðir í Fab Lab Sögu.">
+  <PageIntro title="Dagatal" description="Opnunartímar, námskeið og viðburðir í Fab Lab Sögu." composition />
+  <section class="content-section cal-wrap" tabindex="-1" id="dagatal" aria-labelledby="cal-month" data-public-cal data-key={month} data-landing={landing?'1':'0'} data-first={months[0]} data-last={months.at(-1)} data-base={url('/dagatal/')}>
+    <header class="public-bar"><h2 id="cal-month" class="cal-title">{monthTitle(month)}</h2><a href="#askrift">Áskrift ↓</a></header>
+    <div class="cal-bar"><div class="cal-nav">
+      {[-1,1].map(step=>months[index+step]?<a class="btn" data-step={step} href={link(months[index+step],view)+'#dagatal'} aria-label={step===1?'Næsti mánuður':'Fyrri mánuður'}>{step===1?'→':'←'}</a>:<span class="btn disabled" aria-hidden="true">{step===1?'→':'←'}</span>)}
+      <a class="btn" data-today href={link(now.slice(0,7),view)+'#dagatal'}>Í dag</a></div>
+      <div class="cal-views" role="group" aria-label="Sýn"><a class="btn" href={link(month,'month')+'#dagatal'} data-view="month" aria-current={view==='month'?'page':undefined}>Mánuður</a><a class="btn" href={link(month,'agenda')+'#dagatal'} data-view="agenda" aria-current={view==='agenda'?'page':undefined}>Dagskrá</a></div></div>
+    {(landing||view==='month')&&<div data-part="month" set:html={monthGrid(opts,m)} />}
+    {(landing||view==='agenda')&&<div data-part="agenda" set:html={agenda(opts,m)} />}
+  </section>
+  <section class="content-section subscriptions" aria-labelledby="askrift"><div class="section-title"><h2 id="askrift">Áskrift</h2></div>
+    <p>Bættu dagatalinu við símann eða Outlook.</p>
+    {events.some(e=>e.repeat&&!e.repeat.until)&&<p>Endurtekningar án lokadags birtast til og með {fullDate(addDays(horizon,-1))}.</p>}
+    <a class="btn primary" href={'webcal://'+feed(feeds[0].slug)}>Allt dagatalið</a>
+    <label class="feed-url">Vefslóð áskriftar<input readonly value={'https://'+feed(feeds[0].slug)} /></label>
+    <details><summary>Áskrift eftir flokki</summary><ul class="sub-cats">{feeds.slice(1).map(f=><li><a href={'webcal://'+feed(f.slug)}><Fragment set:html={f.mk}/>{f.name}</a><label>Vefslóð · {f.name}<input readonly value={'https://'+feed(f.slug)} /></label></li>)}</ul></details>
+  </section>
+</SiteLayout>
+<script>
+  function init(){const cal=document.querySelector<HTMLElement>('[data-public-cal]');if(!cal||cal.dataset.ready)return;cal.dataset.ready='1';
+    const {key,landing,base,first,last}=cal.dataset, day=new Date().toISOString().slice(0,10),current=day.slice(0,7);
+    const mobile=matchMedia('(width < 700px)').matches, view=landing==='1'?(mobile?'agenda':'month'):cal.querySelector<HTMLElement>('[data-view][aria-current]')?.dataset.view;
+    if(landing==='1'&&current!==key&&current>=first!&&current<=last!){location.replace(`${base}${current}/${view==='agenda'?'dagskra/':''}`);return;}
+    cal.querySelectorAll<HTMLElement>('.day-num[aria-current]').forEach(el=>el.removeAttribute('aria-current'));cal.querySelector(`[data-day="${day}"] .day-num`)?.setAttribute('aria-current','date');
+    cal.querySelectorAll<HTMLElement>('.a-day h3[aria-current]').forEach(el=>el.removeAttribute('aria-current'));cal.querySelector(`#d-${day} h3`)?.setAttribute('aria-current','date');
+    if(landing==='1'){
+      cal.querySelectorAll<HTMLElement>('[data-part]').forEach(p=>p.hidden=p.dataset.part!==view);
+      for(const b of cal.querySelectorAll<HTMLElement>('[data-view]')){if(b.dataset.view===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}
+      if(view==='agenda')cal.querySelectorAll<HTMLAnchorElement>('a[data-step]').forEach(a=>{a.href=a.href.replace('/#','/dagskra/#');});
+    }
+    if(current>=first!&&current<=last!)cal.querySelector<HTMLAnchorElement>('[data-today]')!.href=`${base}${current}/${view==='agenda'?'dagskra/':''}#dagatal`;
+    cal.addEventListener('keydown',e=>{if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight'||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.isComposing)return;const a=cal.querySelector<HTMLAnchorElement>(`a[data-step="${e.key==='ArrowLeft'?-1:1}"]`);if(a){e.preventDefault();a.click();}});
+  }init();document.addEventListener('astro:page-load',init);
+</script>

@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const dir = path.resolve(process.env.DAGATAL_DATA || '.dagatal-data');
+export const buildDate = () => process.env.DAGATAL_TODAY || new Date().toISOString().slice(0, 10);
 const read = (f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
 
 /** @returns {{ events: import('./calendar').CalEvent[], cats: import('./calendar').Category[], closures: import('./calendar').Closure[] }} */

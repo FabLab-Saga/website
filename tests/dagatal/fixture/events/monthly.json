@@ -1,0 +1,21 @@
+{
+  "id": "monthly",
+  "title": "Síðasti föstudagur",
+  "cat": "course",
+  "start": "2027-01-29",
+  "end": "2027-01-29",
+  "allDay": false,
+  "from": "10:00",
+  "to": "12:00",
+  "location": "",
+  "notes": "",
+  "repeat": {
+    "freq": "monthNth",
+    "interval": 1,
+    "until": "2027-05-31",
+    "skipHolidays": true
+  },
+  "exdates": [],
+  "createdAt": 1780000000000,
+  "updatedAt": 1780000000000
+}

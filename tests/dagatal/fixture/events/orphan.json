@@ -1,0 +1,16 @@
+{
+  "id": "orphan",
+  "title": "UNKNOWN_EVENT_SENTINEL",
+  "cat": "orphan",
+  "start": "2027-01-07",
+  "end": "2027-01-07",
+  "allDay": false,
+  "from": "10:00",
+  "to": "12:00",
+  "location": "UNKNOWN_LOCATION_SENTINEL",
+  "notes": "",
+  "repeat": null,
+  "exdates": [],
+  "createdAt": 1780000000000,
+  "updatedAt": 1780000000000
+}

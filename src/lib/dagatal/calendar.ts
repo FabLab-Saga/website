@@ -11,6 +11,7 @@ export type Repeat = {
 export type CalEvent = {
   id: string; title: string; cat: string;
   start: string; end: string; allDay: boolean; from: string; to: string;
+  createdAt?: number; updatedAt?: number;
   location: string; notes: string; repeat: Repeat | null; exdates: string[];
 };
 export type Category = { id: string; name: string; colour: string; shape: string; internal: boolean };
@@ -28,6 +29,12 @@ export const yearOf = (s: string) => Number(s.slice(0, 4));
 export const monthOf = (s: string) => Number(s.slice(5, 7)) - 1;
 export const dayOf = (s: string) => Number(s.slice(8, 10));
 export const daysIn = (y: number, m: number) => new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+const validDate=(s:unknown):s is string=>typeof s==='string' && /^\d{4}-\d\d-\d\d$/.test(s) && +s.slice(0,4)>=1000 && Number.isFinite(+parse(s)) && iso(parse(s))===s;
+const validTime=(s:unknown)=>typeof s==='string' && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(s);
+export function assertEvent(e:CalEvent){
+  const r=e.repeat;
+  if(![e.id,e.title,e.cat,e.from,e.to,e.location,e.notes].every(s=>typeof s==='string') || !/^[a-zA-Z0-9_-]+$/.test(e.id) || !validDate(e.start) || !validDate(e.end) || e.end<e.start || typeof e.allDay!=='boolean' || (!e.allDay&&(!validTime(e.from)||(e.to&&!validTime(e.to)))) || !Array.isArray(e.exdates) || !e.exdates.every(validDate) || (r&&(!['day','weekday','week','month','monthNth'].includes(r.freq)||!Number.isSafeInteger(r.interval)||r.interval<1||(r.until&&!validDate(r.until)))))throw Error('Ógild viðburðaskrá.');
+}
 export function isoWeek(s: string) {
   const d = parse(s); const day = (d.getUTCDay() + 6) % 7;
   d.setUTCDate(d.getUTCDate() - day + 3);
@@ -88,6 +95,7 @@ function nthWeekday(y: number, m: number, wd: number, n: number) {
 export function rawStarts(ev: CalEvent, from: string, to: string): string[] {
   const r = ev.repeat;
   if (!r) return ev.start <= to && ev.end >= from ? [ev.start] : [];
+  if (!Number.isSafeInteger(r.interval) || r.interval < 1) throw new Error('Ógilt bil milli endurtekninga.');
   const until = r.until && r.until < to ? r.until : to;
   const ex = new Set(ev.exdates), out: string[] = [];
   const span = diffDays(ev.start, ev.end);
@@ -119,7 +127,9 @@ export function occurrences(events: CalEvent[], from: string, to: string, closur
 
 // Public output fails closed: an event is public only if its category is known and not internal.
 export function publicOnly(events: CalEvent[], cats: Category[]) {
-  const pub = new Set(cats.filter((c) => c.internal === false).map((c) => c.id));
+  const ids = new Set<string>(), ambiguous = new Set<string>();
+  for (const c of cats) { if (ids.has(c.id)) ambiguous.add(c.id); ids.add(c.id); }
+  const pub = new Set(cats.filter((c) => c.id && c.internal === false && !ambiguous.has(c.id)).map((c) => c.id));
   return { events: events.filter((e) => pub.has(e.cat)), cats: cats.filter((c) => pub.has(c.id)) };
 }
 
@@ -133,5 +143,6 @@ export function repeatLabel(ev: CalEvent) {
   if (r.freq === 'weekday') return 'alla virka daga';
   if (r.freq === 'week') return ({ 1: `alla ${DOW_LONG[dow(ev.start)].replace(/ur$/, 'a')}`, 2: 'aðra hverja viku' } as Record<number, string>)[n] || `á ${n} vikna fresti`;
   if (r.freq === 'month') return n === 1 ? 'mánaðarlega' : `á ${n} mánaða fresti`;
-  return 'mánaðarlega';
+  const ordinal = ({ 1:'fyrsta', 2:'annan', 3:'þriðja', 4:'fjórða', '-1':'síðasta' } as Record<number,string>)[nthOf(ev.start)];
+  return `${ordinal} ${DOW_LONG[dow(ev.start)].replace(/ur$/, '')} · ${n === 1 ? 'mánaðarlega' : `á ${n} mánaða fresti`}`;
 }

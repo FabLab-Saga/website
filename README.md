@@ -10,6 +10,8 @@ npm run dev      # http://127.0.0.1:4321/
 npm run build    # static site in dist/
 ```
 
+For calendar data, the editor and local fixture checks, see [Dagatal](docs/dagatal.md).
+
 ## Accessibility
 
 The visitor site, including the 3D walkthrough, targets [WCAG 2.2 Level AA](https://www.w3.org/TR/WCAG22/). The third-party CMS editor is separate. Give draft examples distinct, descriptive titles. GitHub Pages builds at the root of https://fablabsaga.hi.is/ without `PREVIEW_BASE`; unpublished detail routes are excluded there.

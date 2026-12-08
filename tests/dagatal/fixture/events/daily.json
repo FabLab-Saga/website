@@ -1,0 +1,21 @@
+{
+  "id": "daily",
+  "title": "Smiðjutími",
+  "cat": "lab",
+  "start": "2026-12-23",
+  "end": "2026-12-23",
+  "allDay": false,
+  "from": "10:00",
+  "to": "12:00",
+  "location": "",
+  "notes": "",
+  "repeat": {
+    "freq": "day",
+    "interval": 1,
+    "until": "2027-01-02",
+    "skipHolidays": true
+  },
+  "exdates": [],
+  "createdAt": 1780000000000,
+  "updatedAt": 1780000000000
+}

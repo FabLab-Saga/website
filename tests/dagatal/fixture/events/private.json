@@ -1,0 +1,16 @@
+{
+  "id": "private",
+  "title": "PRIVATE_EVENT_SENTINEL",
+  "cat": "private",
+  "start": "2027-01-05",
+  "end": "2027-01-05",
+  "allDay": false,
+  "from": "10:00",
+  "to": "12:00",
+  "location": "",
+  "notes": "PRIVATE_NOTES_SENTINEL",
+  "repeat": null,
+  "exdates": [],
+  "createdAt": 1780000000000,
+  "updatedAt": 1780000000000
+}
