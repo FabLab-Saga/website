@@ -119,12 +119,12 @@ export function github(token: string, fetcher: typeof fetch = fetch): Repository
       }
       const tree = await api('/git/trees', 'POST', {
         base_tree: parent.tree.sha,
-        tree: changes.map((c) => ({
-          path: c.path,
-          mode: '100644',
-          type: 'blob',
-          content: json(c.value),
-        })),
+        // A null value deletes: GitHub's tree API needs `sha: null`, not the content "null".
+        tree: changes.map((c) =>
+          c.value === null
+            ? { path: c.path, mode: '100644', type: 'blob', sha: null }
+            : { path: c.path, mode: '100644', type: 'blob', content: json(c.value) },
+        ),
       });
       const commit = await api('/git/commits', 'POST', {
         message,

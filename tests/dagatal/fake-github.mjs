@@ -132,7 +132,12 @@ export async function fakeGithub(context, origin) {
       const c = commits.get(body.sha);
       if (state.failRef || c.parents[0] !== head) return send(422, {});
       const edits = trees.get(c.tree);
-      for (const e of edits) files.set(e.path, blob(JSON.parse(e.content)));
+      // Mirror GitHub: `sha: null` deletes; content must never be the JSON literal null.
+      for (const e of edits) {
+        if ('sha' in e && e.sha === null) { files.delete(e.path); continue; }
+        assert.notEqual(e.content.trim(), 'null', `tree entry ${e.path} writes "null" instead of deleting`);
+        files.set(e.path, blob(JSON.parse(e.content)));
+      }
       head = body.sha;
       published.push(edits.map((e) => e.path));
       copy();
