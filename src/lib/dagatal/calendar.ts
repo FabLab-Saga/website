@@ -67,12 +67,10 @@ export function icelandicHolidays(y: number): Map<string, Holiday> {
 }
 export const holidayOn = (d: string) => icelandicHolidays(yearOf(d)).get(d);
 
-// A repeating occurrence is dropped on a public holiday. On the two half-day
-// holidays (frídagur frá hádegi) only occurrences that start at noon or later go.
+// A repeating occurrence is dropped on any public holiday, including the whole of
+// Aðfangadagur and Gamlársdagur (Magnús 2026-12-08: "We will not open for Aðfangadagur and Gamlársdagur").
 export function skippedForHoliday(ev: CalEvent, d: string) {
-  if (!ev.repeat?.skipHolidays) return false;
-  const h = holidayOn(d); if (!h) return false;
-  return !h.halfDay || ev.allDay || ev.from >= '12:00';
+  return !!ev.repeat?.skipHolidays && !!holidayOn(d);
 }
 
 function nthOf(s: string) { const n = Math.ceil(dayOf(s) / 7); return n === 5 ? -1 : n; }
