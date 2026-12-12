@@ -246,29 +246,8 @@
    ]
   },
   {
-   "slug": "flashforge",
-   "title": "Flashforge",
-   "description": null,
-   "category": "prent",
-   "quantity": 1,
-   "location": "Prentstöð",
-   "specs": [],
-   "uses": [],
-   "image": {
-    "src": "img/flashforge.webp",
-    "alt": "Þrívíddarprentarar í svörtum hillum."
-   },
-   "url": "../taeki/flashforge/",
-   "courses": [
-    {
-     "title": "Kynning á þrívíddarprentun",
-     "url": "../namskeid/prent/"
-    }
-   ]
-  },
-  {
    "slug": "leir",
-   "title": "Leirprentari",
+   "title": "Eazao Zero leirprentari",
    "description": null,
    "category": "prent",
    "quantity": 1,
@@ -280,6 +259,27 @@
     "alt": "Hvítur leirprentari með leirhlut á prentfletinum og slöngu á bekknum."
    },
    "url": "../taeki/leir/",
+   "courses": [
+    {
+     "title": "Kynning á þrívíddarprentun",
+     "url": "../namskeid/prent/"
+    }
+   ]
+  },
+  {
+   "slug": "flashforge",
+   "title": "Flashforge Finder",
+   "description": null,
+   "category": "prent",
+   "quantity": 1,
+   "location": "Prentstöð",
+   "specs": [],
+   "uses": [],
+   "image": {
+    "src": "img/flashforge.webp",
+    "alt": "Þrívíddarprentarar í svörtum hillum."
+   },
+   "url": "../taeki/flashforge/",
    "courses": [
     {
      "title": "Kynning á þrívíddarprentun",
@@ -403,7 +403,7 @@
   },
   {
    "slug": "saumavel",
-   "title": "Brother saumavél",
+   "title": "Brother saumavél SE600",
    "description": null,
    "category": "textill",
    "quantity": 1,
@@ -415,7 +415,12 @@
     "alt": "Hvít Brother-saumavél á vinnuborði með skærum fyrir framan."
    },
    "url": "../taeki/saumavel/",
-   "courses": []
+   "courses": [
+    {
+     "title": "Dæmi um textílnámskeið",
+     "url": "../namskeid/textill/"
+    }
+   ]
   },
   {
    "slug": "utsaumur",
@@ -431,11 +436,16 @@
     "alt": "Hvít Brother-útsaumsvél með bláum skjá á vinnuborði."
    },
    "url": "../taeki/utsaumur/",
-   "courses": []
+   "courses": [
+    {
+     "title": "Dæmi um textílnámskeið",
+     "url": "../namskeid/textill/"
+    }
+   ]
   },
   {
    "slug": "overlock",
-   "title": "Overlock-vél",
+   "title": "Overlock-vél Brother Lock M343D",
    "description": null,
    "category": "textill",
    "quantity": 1,
@@ -447,11 +457,16 @@
     "alt": "Hvít overlock-vél með fjórum litríkum þráðarkeflum á vinnuborði."
    },
    "url": "../taeki/overlock/",
-   "courses": []
+   "courses": [
+    {
+     "title": "Dæmi um textílnámskeið",
+     "url": "../namskeid/textill/"
+    }
+   ]
   },
   {
    "slug": "easypress",
-   "title": "Cricut EasyPress",
+   "title": "Cricut EasyPress 2",
    "description": null,
    "category": "hitapressur",
    "quantity": 2,
@@ -482,24 +497,8 @@
    "courses": []
   },
   {
-   "slug": "loklik",
-   "title": "LOKLiK hitapressa",
-   "description": null,
-   "category": "hitapressur",
-   "quantity": 1,
-   "location": "Textílhorn",
-   "specs": [],
-   "uses": [],
-   "image": {
-    "src": "img/loklik.webp",
-    "alt": "Grænblá LOKLiK-hitapressa á vinnuborði."
-   },
-   "url": "../taeki/loklik/",
-   "courses": []
-  },
-  {
    "slug": "hitapressa",
-   "title": "Stór hitapressa",
+   "title": "Hitapressa",
    "description": null,
    "category": "hitapressur",
    "quantity": 1,
@@ -514,8 +513,24 @@
    "courses": []
   },
   {
+   "slug": "loklik",
+   "title": "LOKLiK ImPress Auto 2-Smart",
+   "description": null,
+   "category": "hitapressur",
+   "quantity": 1,
+   "location": "Textílhorn",
+   "specs": [],
+   "uses": [],
+   "image": {
+    "src": "img/loklik.webp",
+    "alt": "Grænblá LOKLiK-hitapressa á vinnuborði."
+   },
+   "url": "../taeki/loklik/",
+   "courses": []
+  },
+  {
    "slug": "skanni",
-   "title": "Handskanni",
+   "title": "Creality CR-Scan Lizard",
    "description": null,
    "category": "skanni",
    "quantity": 1,
@@ -530,5 +545,5 @@
    "courses": []
   }
  ],
- "modelBytes": 12898284
+ "modelBytes": 13006008
 }
