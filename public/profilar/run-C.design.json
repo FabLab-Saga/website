@@ -1,0 +1,1447 @@
+{
+  "version": 1,
+  "history": [
+    {
+      "op": "kerf",
+      "mm": 3
+    },
+    {
+      "op": "bar",
+      "id": "P00",
+      "axis": 2,
+      "at": [
+        0,
+        0,
+        35
+      ],
+      "length": 1965,
+      "width": 40,
+      "provisional": true
+    },
+    {
+      "op": "support",
+      "id": "F00",
+      "height": 35,
+      "host": "P00",
+      "provisional": true
+    },
+    {
+      "op": "bar",
+      "id": "P01",
+      "axis": 2,
+      "at": [
+        0,
+        560,
+        35
+      ],
+      "length": 1965,
+      "width": 40,
+      "provisional": true
+    },
+    {
+      "op": "support",
+      "id": "F01",
+      "height": 35,
+      "host": "P01",
+      "provisional": true
+    },
+    {
+      "op": "bar",
+      "id": "P10",
+      "axis": 2,
+      "at": [
+        990,
+        0,
+        35
+      ],
+      "length": 1965,
+      "width": 40,
+      "provisional": true
+    },
+    {
+      "op": "support",
+      "id": "F10",
+      "height": 35,
+      "host": "P10",
+      "provisional": true
+    },
+    {
+      "op": "bar",
+      "id": "P11",
+      "axis": 2,
+      "at": [
+        990,
+        560,
+        35
+      ],
+      "length": 1965,
+      "width": 40,
+      "provisional": true
+    },
+    {
+      "op": "support",
+      "id": "F11",
+      "height": 35,
+      "host": "P11",
+      "provisional": true
+    },
+    {
+      "op": "bar",
+      "id": "P20",
+      "axis": 2,
+      "at": [
+        1980,
+        0,
+        35
+      ],
+      "length": 1965,
+      "width": 40,
+      "provisional": true
+    },
+    {
+      "op": "support",
+      "id": "F20",
+      "height": 35,
+      "host": "P20",
+      "provisional": true
+    },
+    {
+      "op": "bar",
+      "id": "P21",
+      "axis": 2,
+      "at": [
+        1980,
+        560,
+        35
+      ],
+      "length": 1965,
+      "width": 40,
+      "provisional": true
+    },
+    {
+      "op": "support",
+      "id": "F21",
+      "height": 35,
+      "host": "P21",
+      "provisional": true
+    },
+    {
+      "op": "bar",
+      "id": "X000",
+      "axis": 0,
+      "at": [
+        40,
+        0,
+        62
+      ],
+      "length": 950,
+      "width": 40,
+      "provisional": true
+    },
+    {
+      "op": "joint",
+      "id": "JX000_0",
+      "rail": "X000",
+      "post": "P00",
+      "recipe": "large",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true
+    },
+    {
+      "op": "joint",
+      "id": "JX000_1",
+      "rail": "X000",
+      "post": "P10",
+      "recipe": "large",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true
+    },
+    {
+      "op": "bar",
+      "id": "X001",
+      "axis": 0,
+      "at": [
+        40,
+        560,
+        62
+      ],
+      "length": 950,
+      "width": 40,
+      "provisional": true
+    },
+    {
+      "op": "joint",
+      "id": "JX001_0",
+      "rail": "X001",
+      "post": "P01",
+      "recipe": "large",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true
+    },
+    {
+      "op": "joint",
+      "id": "JX001_1",
+      "rail": "X001",
+      "post": "P11",
+      "recipe": "large",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true
+    },
+    {
+      "op": "board",
+      "id": "B00",
+      "at": [
+        40,
+        2,
+        102
+      ],
+      "size": [
+        950,
+        596,
+        18
+      ],
+      "provisional": true
+    },
+    {
+      "op": "bar",
+      "id": "Y00",
+      "axis": 1,
+      "at": [
+        0,
+        40,
+        62
+      ],
+      "length": 520,
+      "width": 40,
+      "provisional": true
+    },
+    {
+      "op": "joint",
+      "id": "JY00_0",
+      "rail": "Y00",
+      "post": "P00",
+      "recipe": "large",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true
+    },
+    {
+      "op": "joint",
+      "id": "JY00_1",
+      "rail": "Y00",
+      "post": "P01",
+      "recipe": "large",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true
+    },
+    {
+      "op": "bar",
+      "id": "X010",
+      "axis": 0,
+      "at": [
+        1030,
+        0,
+        62
+      ],
+      "length": 950,
+      "width": 40,
+      "provisional": true
+    },
+    {
+      "op": "joint",
+      "id": "JX010_0",
+      "rail": "X010",
+      "post": "P10",
+      "recipe": "large",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true
+    },
+    {
+      "op": "joint",
+      "id": "JX010_1",
+      "rail": "X010",
+      "post": "P20",
+      "recipe": "large",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true
+    },
+    {
+      "op": "bar",
+      "id": "X011",
+      "axis": 0,
+      "at": [
+        1030,
+        560,
+        62
+      ],
+      "length": 950,
+      "width": 40,
+      "provisional": true
+    },
+    {
+      "op": "joint",
+      "id": "JX011_0",
+      "rail": "X011",
+      "post": "P11",
+      "recipe": "large",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true
+    },
+    {
+      "op": "joint",
+      "id": "JX011_1",
+      "rail": "X011",
+      "post": "P21",
+      "recipe": "large",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true
+    },
+    {
+      "op": "board",
+      "id": "B01",
+      "at": [
+        1030,
+        2,
+        102
+      ],
+      "size": [
+        950,
+        596,
+        18
+      ],
+      "provisional": true
+    },
+    {
+      "op": "bar",
+      "id": "Y01",
+      "axis": 1,
+      "at": [
+        990,
+        40,
+        62
+      ],
+      "length": 520,
+      "width": 40,
+      "provisional": true
+    },
+    {
+      "op": "joint",
+      "id": "JY01_0",
+      "rail": "Y01",
+      "post": "P10",
+      "recipe": "large",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true
+    },
+    {
+      "op": "joint",
+      "id": "JY01_1",
+      "rail": "Y01",
+      "post": "P11",
+      "recipe": "large",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true
+    },
+    {
+      "op": "bar",
+      "id": "Y02",
+      "axis": 1,
+      "at": [
+        1980,
+        40,
+        62
+      ],
+      "length": 520,
+      "width": 40,
+      "provisional": true
+    },
+    {
+      "op": "joint",
+      "id": "JY02_0",
+      "rail": "Y02",
+      "post": "P20",
+      "recipe": "large",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true
+    },
+    {
+      "op": "joint",
+      "id": "JY02_1",
+      "rail": "Y02",
+      "post": "P21",
+      "recipe": "large",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true
+    },
+    {
+      "op": "bar",
+      "id": "X100",
+      "axis": 0,
+      "at": [
+        40,
+        0,
+        582
+      ],
+      "length": 950,
+      "width": 20,
+      "provisional": true
+    },
+    {
+      "op": "joint",
+      "id": "JX100_0",
+      "rail": "X100",
+      "post": "P00",
+      "recipe": "mixed.seat.U38.v1",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true,
+      "status": "geometry: nominal; hardware: verify on stock; load: unrated"
+    },
+    {
+      "op": "joint",
+      "id": "JX100_1",
+      "rail": "X100",
+      "post": "P10",
+      "recipe": "mixed.seat.U38.v1",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true,
+      "status": "geometry: nominal; hardware: verify on stock; load: unrated"
+    },
+    {
+      "op": "bar",
+      "id": "X101",
+      "axis": 0,
+      "at": [
+        40,
+        580,
+        582
+      ],
+      "length": 950,
+      "width": 20,
+      "provisional": true
+    },
+    {
+      "op": "joint",
+      "id": "JX101_0",
+      "rail": "X101",
+      "post": "P01",
+      "recipe": "mixed.seat.U38.v1",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true,
+      "status": "geometry: nominal; hardware: verify on stock; load: unrated"
+    },
+    {
+      "op": "joint",
+      "id": "JX101_1",
+      "rail": "X101",
+      "post": "P11",
+      "recipe": "mixed.seat.U38.v1",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true,
+      "status": "geometry: nominal; hardware: verify on stock; load: unrated"
+    },
+    {
+      "op": "board",
+      "id": "B10",
+      "at": [
+        40,
+        2,
+        602
+      ],
+      "size": [
+        950,
+        596,
+        18
+      ],
+      "provisional": true
+    },
+    {
+      "op": "bar",
+      "id": "Y10",
+      "axis": 1,
+      "at": [
+        0,
+        40,
+        582
+      ],
+      "length": 520,
+      "width": 20,
+      "provisional": true
+    },
+    {
+      "op": "joint",
+      "id": "JY10_0",
+      "rail": "Y10",
+      "post": "P00",
+      "recipe": "mixed.seat.U38.v1",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true,
+      "status": "geometry: nominal; hardware: verify on stock; load: unrated"
+    },
+    {
+      "op": "joint",
+      "id": "JY10_1",
+      "rail": "Y10",
+      "post": "P01",
+      "recipe": "mixed.seat.U38.v1",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true,
+      "status": "geometry: nominal; hardware: verify on stock; load: unrated"
+    },
+    {
+      "op": "bar",
+      "id": "X110",
+      "axis": 0,
+      "at": [
+        1030,
+        0,
+        582
+      ],
+      "length": 950,
+      "width": 20,
+      "provisional": true
+    },
+    {
+      "op": "joint",
+      "id": "JX110_0",
+      "rail": "X110",
+      "post": "P10",
+      "recipe": "mixed.seat.U38.v1",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true,
+      "status": "geometry: nominal; hardware: verify on stock; load: unrated"
+    },
+    {
+      "op": "joint",
+      "id": "JX110_1",
+      "rail": "X110",
+      "post": "P20",
+      "recipe": "mixed.seat.U38.v1",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true,
+      "status": "geometry: nominal; hardware: verify on stock; load: unrated"
+    },
+    {
+      "op": "bar",
+      "id": "X111",
+      "axis": 0,
+      "at": [
+        1030,
+        580,
+        582
+      ],
+      "length": 950,
+      "width": 20,
+      "provisional": true
+    },
+    {
+      "op": "joint",
+      "id": "JX111_0",
+      "rail": "X111",
+      "post": "P11",
+      "recipe": "mixed.seat.U38.v1",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true,
+      "status": "geometry: nominal; hardware: verify on stock; load: unrated"
+    },
+    {
+      "op": "joint",
+      "id": "JX111_1",
+      "rail": "X111",
+      "post": "P21",
+      "recipe": "mixed.seat.U38.v1",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true,
+      "status": "geometry: nominal; hardware: verify on stock; load: unrated"
+    },
+    {
+      "op": "board",
+      "id": "B11",
+      "at": [
+        1030,
+        2,
+        602
+      ],
+      "size": [
+        950,
+        596,
+        18
+      ],
+      "provisional": true
+    },
+    {
+      "op": "bar",
+      "id": "Y11",
+      "axis": 1,
+      "at": [
+        990,
+        40,
+        582
+      ],
+      "length": 520,
+      "width": 20,
+      "provisional": true
+    },
+    {
+      "op": "joint",
+      "id": "JY11_0",
+      "rail": "Y11",
+      "post": "P10",
+      "recipe": "mixed.seat.U38.v1",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true,
+      "status": "geometry: nominal; hardware: verify on stock; load: unrated"
+    },
+    {
+      "op": "joint",
+      "id": "JY11_1",
+      "rail": "Y11",
+      "post": "P11",
+      "recipe": "mixed.seat.U38.v1",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true,
+      "status": "geometry: nominal; hardware: verify on stock; load: unrated"
+    },
+    {
+      "op": "bar",
+      "id": "Y12",
+      "axis": 1,
+      "at": [
+        1980,
+        40,
+        582
+      ],
+      "length": 520,
+      "width": 20,
+      "provisional": true
+    },
+    {
+      "op": "joint",
+      "id": "JY12_0",
+      "rail": "Y12",
+      "post": "P20",
+      "recipe": "mixed.seat.U38.v1",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true,
+      "status": "geometry: nominal; hardware: verify on stock; load: unrated"
+    },
+    {
+      "op": "joint",
+      "id": "JY12_1",
+      "rail": "Y12",
+      "post": "P21",
+      "recipe": "mixed.seat.U38.v1",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true,
+      "status": "geometry: nominal; hardware: verify on stock; load: unrated"
+    },
+    {
+      "op": "bar",
+      "id": "X200",
+      "axis": 0,
+      "at": [
+        40,
+        0,
+        1082
+      ],
+      "length": 950,
+      "width": 20,
+      "provisional": true
+    },
+    {
+      "op": "joint",
+      "id": "JX200_0",
+      "rail": "X200",
+      "post": "P00",
+      "recipe": "mixed.seat.U38.v1",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true,
+      "status": "geometry: nominal; hardware: verify on stock; load: unrated"
+    },
+    {
+      "op": "joint",
+      "id": "JX200_1",
+      "rail": "X200",
+      "post": "P10",
+      "recipe": "mixed.seat.U38.v1",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true,
+      "status": "geometry: nominal; hardware: verify on stock; load: unrated"
+    },
+    {
+      "op": "bar",
+      "id": "X201",
+      "axis": 0,
+      "at": [
+        40,
+        580,
+        1082
+      ],
+      "length": 950,
+      "width": 20,
+      "provisional": true
+    },
+    {
+      "op": "joint",
+      "id": "JX201_0",
+      "rail": "X201",
+      "post": "P01",
+      "recipe": "mixed.seat.U38.v1",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true,
+      "status": "geometry: nominal; hardware: verify on stock; load: unrated"
+    },
+    {
+      "op": "joint",
+      "id": "JX201_1",
+      "rail": "X201",
+      "post": "P11",
+      "recipe": "mixed.seat.U38.v1",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true,
+      "status": "geometry: nominal; hardware: verify on stock; load: unrated"
+    },
+    {
+      "op": "board",
+      "id": "B20",
+      "at": [
+        40,
+        2,
+        1102
+      ],
+      "size": [
+        950,
+        596,
+        18
+      ],
+      "provisional": true
+    },
+    {
+      "op": "bar",
+      "id": "Y20",
+      "axis": 1,
+      "at": [
+        0,
+        40,
+        1082
+      ],
+      "length": 520,
+      "width": 20,
+      "provisional": true
+    },
+    {
+      "op": "joint",
+      "id": "JY20_0",
+      "rail": "Y20",
+      "post": "P00",
+      "recipe": "mixed.seat.U38.v1",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true,
+      "status": "geometry: nominal; hardware: verify on stock; load: unrated"
+    },
+    {
+      "op": "joint",
+      "id": "JY20_1",
+      "rail": "Y20",
+      "post": "P01",
+      "recipe": "mixed.seat.U38.v1",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true,
+      "status": "geometry: nominal; hardware: verify on stock; load: unrated"
+    },
+    {
+      "op": "bar",
+      "id": "X210",
+      "axis": 0,
+      "at": [
+        1030,
+        0,
+        1082
+      ],
+      "length": 950,
+      "width": 20,
+      "provisional": true
+    },
+    {
+      "op": "joint",
+      "id": "JX210_0",
+      "rail": "X210",
+      "post": "P10",
+      "recipe": "mixed.seat.U38.v1",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true,
+      "status": "geometry: nominal; hardware: verify on stock; load: unrated"
+    },
+    {
+      "op": "joint",
+      "id": "JX210_1",
+      "rail": "X210",
+      "post": "P20",
+      "recipe": "mixed.seat.U38.v1",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true,
+      "status": "geometry: nominal; hardware: verify on stock; load: unrated"
+    },
+    {
+      "op": "bar",
+      "id": "X211",
+      "axis": 0,
+      "at": [
+        1030,
+        580,
+        1082
+      ],
+      "length": 950,
+      "width": 20,
+      "provisional": true
+    },
+    {
+      "op": "joint",
+      "id": "JX211_0",
+      "rail": "X211",
+      "post": "P11",
+      "recipe": "mixed.seat.U38.v1",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true,
+      "status": "geometry: nominal; hardware: verify on stock; load: unrated"
+    },
+    {
+      "op": "joint",
+      "id": "JX211_1",
+      "rail": "X211",
+      "post": "P21",
+      "recipe": "mixed.seat.U38.v1",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true,
+      "status": "geometry: nominal; hardware: verify on stock; load: unrated"
+    },
+    {
+      "op": "board",
+      "id": "B21",
+      "at": [
+        1030,
+        2,
+        1102
+      ],
+      "size": [
+        950,
+        596,
+        18
+      ],
+      "provisional": true
+    },
+    {
+      "op": "bar",
+      "id": "Y21",
+      "axis": 1,
+      "at": [
+        990,
+        40,
+        1082
+      ],
+      "length": 520,
+      "width": 20,
+      "provisional": true
+    },
+    {
+      "op": "joint",
+      "id": "JY21_0",
+      "rail": "Y21",
+      "post": "P10",
+      "recipe": "mixed.seat.U38.v1",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true,
+      "status": "geometry: nominal; hardware: verify on stock; load: unrated"
+    },
+    {
+      "op": "joint",
+      "id": "JY21_1",
+      "rail": "Y21",
+      "post": "P11",
+      "recipe": "mixed.seat.U38.v1",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true,
+      "status": "geometry: nominal; hardware: verify on stock; load: unrated"
+    },
+    {
+      "op": "bar",
+      "id": "Y22",
+      "axis": 1,
+      "at": [
+        1980,
+        40,
+        1082
+      ],
+      "length": 520,
+      "width": 20,
+      "provisional": true
+    },
+    {
+      "op": "joint",
+      "id": "JY22_0",
+      "rail": "Y22",
+      "post": "P20",
+      "recipe": "mixed.seat.U38.v1",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true,
+      "status": "geometry: nominal; hardware: verify on stock; load: unrated"
+    },
+    {
+      "op": "joint",
+      "id": "JY22_1",
+      "rail": "Y22",
+      "post": "P21",
+      "recipe": "mixed.seat.U38.v1",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true,
+      "status": "geometry: nominal; hardware: verify on stock; load: unrated"
+    },
+    {
+      "op": "bar",
+      "id": "X300",
+      "axis": 0,
+      "at": [
+        40,
+        0,
+        1582
+      ],
+      "length": 950,
+      "width": 20,
+      "provisional": true
+    },
+    {
+      "op": "joint",
+      "id": "JX300_0",
+      "rail": "X300",
+      "post": "P00",
+      "recipe": "mixed.seat.U38.v1",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true,
+      "status": "geometry: nominal; hardware: verify on stock; load: unrated"
+    },
+    {
+      "op": "joint",
+      "id": "JX300_1",
+      "rail": "X300",
+      "post": "P10",
+      "recipe": "mixed.seat.U38.v1",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true,
+      "status": "geometry: nominal; hardware: verify on stock; load: unrated"
+    },
+    {
+      "op": "bar",
+      "id": "X301",
+      "axis": 0,
+      "at": [
+        40,
+        580,
+        1582
+      ],
+      "length": 950,
+      "width": 20,
+      "provisional": true
+    },
+    {
+      "op": "joint",
+      "id": "JX301_0",
+      "rail": "X301",
+      "post": "P01",
+      "recipe": "mixed.seat.U38.v1",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true,
+      "status": "geometry: nominal; hardware: verify on stock; load: unrated"
+    },
+    {
+      "op": "joint",
+      "id": "JX301_1",
+      "rail": "X301",
+      "post": "P11",
+      "recipe": "mixed.seat.U38.v1",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true,
+      "status": "geometry: nominal; hardware: verify on stock; load: unrated"
+    },
+    {
+      "op": "board",
+      "id": "B30",
+      "at": [
+        40,
+        2,
+        1602
+      ],
+      "size": [
+        950,
+        596,
+        18
+      ],
+      "provisional": true
+    },
+    {
+      "op": "bar",
+      "id": "Y30",
+      "axis": 1,
+      "at": [
+        0,
+        40,
+        1582
+      ],
+      "length": 520,
+      "width": 20,
+      "provisional": true
+    },
+    {
+      "op": "joint",
+      "id": "JY30_0",
+      "rail": "Y30",
+      "post": "P00",
+      "recipe": "mixed.seat.U38.v1",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true,
+      "status": "geometry: nominal; hardware: verify on stock; load: unrated"
+    },
+    {
+      "op": "joint",
+      "id": "JY30_1",
+      "rail": "Y30",
+      "post": "P01",
+      "recipe": "mixed.seat.U38.v1",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true,
+      "status": "geometry: nominal; hardware: verify on stock; load: unrated"
+    },
+    {
+      "op": "bar",
+      "id": "X310",
+      "axis": 0,
+      "at": [
+        1030,
+        0,
+        1582
+      ],
+      "length": 950,
+      "width": 20,
+      "provisional": true
+    },
+    {
+      "op": "joint",
+      "id": "JX310_0",
+      "rail": "X310",
+      "post": "P10",
+      "recipe": "mixed.seat.U38.v1",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true,
+      "status": "geometry: nominal; hardware: verify on stock; load: unrated"
+    },
+    {
+      "op": "joint",
+      "id": "JX310_1",
+      "rail": "X310",
+      "post": "P20",
+      "recipe": "mixed.seat.U38.v1",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true,
+      "status": "geometry: nominal; hardware: verify on stock; load: unrated"
+    },
+    {
+      "op": "bar",
+      "id": "X311",
+      "axis": 0,
+      "at": [
+        1030,
+        580,
+        1582
+      ],
+      "length": 950,
+      "width": 20,
+      "provisional": true
+    },
+    {
+      "op": "joint",
+      "id": "JX311_0",
+      "rail": "X311",
+      "post": "P11",
+      "recipe": "mixed.seat.U38.v1",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true,
+      "status": "geometry: nominal; hardware: verify on stock; load: unrated"
+    },
+    {
+      "op": "joint",
+      "id": "JX311_1",
+      "rail": "X311",
+      "post": "P21",
+      "recipe": "mixed.seat.U38.v1",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true,
+      "status": "geometry: nominal; hardware: verify on stock; load: unrated"
+    },
+    {
+      "op": "board",
+      "id": "B31",
+      "at": [
+        1030,
+        2,
+        1602
+      ],
+      "size": [
+        950,
+        596,
+        18
+      ],
+      "provisional": true
+    },
+    {
+      "op": "bar",
+      "id": "Y31",
+      "axis": 1,
+      "at": [
+        990,
+        40,
+        1582
+      ],
+      "length": 520,
+      "width": 20,
+      "provisional": true
+    },
+    {
+      "op": "joint",
+      "id": "JY31_0",
+      "rail": "Y31",
+      "post": "P10",
+      "recipe": "mixed.seat.U38.v1",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true,
+      "status": "geometry: nominal; hardware: verify on stock; load: unrated"
+    },
+    {
+      "op": "joint",
+      "id": "JY31_1",
+      "rail": "Y31",
+      "post": "P11",
+      "recipe": "mixed.seat.U38.v1",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true,
+      "status": "geometry: nominal; hardware: verify on stock; load: unrated"
+    },
+    {
+      "op": "bar",
+      "id": "Y32",
+      "axis": 1,
+      "at": [
+        1980,
+        40,
+        1582
+      ],
+      "length": 520,
+      "width": 20,
+      "provisional": true
+    },
+    {
+      "op": "joint",
+      "id": "JY32_0",
+      "rail": "Y32",
+      "post": "P20",
+      "recipe": "mixed.seat.U38.v1",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true,
+      "status": "geometry: nominal; hardware: verify on stock; load: unrated"
+    },
+    {
+      "op": "joint",
+      "id": "JY32_1",
+      "rail": "Y32",
+      "post": "P21",
+      "recipe": "mixed.seat.U38.v1",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true,
+      "status": "geometry: nominal; hardware: verify on stock; load: unrated"
+    },
+    {
+      "op": "bar",
+      "id": "X400",
+      "axis": 0,
+      "at": [
+        40,
+        0,
+        1960
+      ],
+      "length": 950,
+      "width": 40,
+      "provisional": true
+    },
+    {
+      "op": "joint",
+      "id": "JX400_0",
+      "rail": "X400",
+      "post": "P00",
+      "recipe": "large",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true
+    },
+    {
+      "op": "joint",
+      "id": "JX400_1",
+      "rail": "X400",
+      "post": "P10",
+      "recipe": "large",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true
+    },
+    {
+      "op": "bar",
+      "id": "X401",
+      "axis": 0,
+      "at": [
+        40,
+        560,
+        1960
+      ],
+      "length": 950,
+      "width": 40,
+      "provisional": true
+    },
+    {
+      "op": "joint",
+      "id": "JX401_0",
+      "rail": "X401",
+      "post": "P01",
+      "recipe": "large",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true
+    },
+    {
+      "op": "joint",
+      "id": "JX401_1",
+      "rail": "X401",
+      "post": "P11",
+      "recipe": "large",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true
+    },
+    {
+      "op": "bar",
+      "id": "Y40",
+      "axis": 1,
+      "at": [
+        0,
+        40,
+        1960
+      ],
+      "length": 520,
+      "width": 40,
+      "provisional": true
+    },
+    {
+      "op": "joint",
+      "id": "JY40_0",
+      "rail": "Y40",
+      "post": "P00",
+      "recipe": "large",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true
+    },
+    {
+      "op": "joint",
+      "id": "JY40_1",
+      "rail": "Y40",
+      "post": "P01",
+      "recipe": "large",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true
+    },
+    {
+      "op": "bar",
+      "id": "X410",
+      "axis": 0,
+      "at": [
+        1030,
+        0,
+        1960
+      ],
+      "length": 950,
+      "width": 40,
+      "provisional": true
+    },
+    {
+      "op": "joint",
+      "id": "JX410_0",
+      "rail": "X410",
+      "post": "P10",
+      "recipe": "large",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true
+    },
+    {
+      "op": "joint",
+      "id": "JX410_1",
+      "rail": "X410",
+      "post": "P20",
+      "recipe": "large",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true
+    },
+    {
+      "op": "bar",
+      "id": "X411",
+      "axis": 0,
+      "at": [
+        1030,
+        560,
+        1960
+      ],
+      "length": 950,
+      "width": 40,
+      "provisional": true
+    },
+    {
+      "op": "joint",
+      "id": "JX411_0",
+      "rail": "X411",
+      "post": "P11",
+      "recipe": "large",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true
+    },
+    {
+      "op": "joint",
+      "id": "JX411_1",
+      "rail": "X411",
+      "post": "P21",
+      "recipe": "large",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true
+    },
+    {
+      "op": "bar",
+      "id": "Y41",
+      "axis": 1,
+      "at": [
+        990,
+        40,
+        1960
+      ],
+      "length": 520,
+      "width": 40,
+      "provisional": true
+    },
+    {
+      "op": "joint",
+      "id": "JY41_0",
+      "rail": "Y41",
+      "post": "P10",
+      "recipe": "large",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true
+    },
+    {
+      "op": "joint",
+      "id": "JY41_1",
+      "rail": "Y41",
+      "post": "P11",
+      "recipe": "large",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true
+    },
+    {
+      "op": "bar",
+      "id": "Y42",
+      "axis": 1,
+      "at": [
+        1980,
+        40,
+        1960
+      ],
+      "length": 520,
+      "width": 40,
+      "provisional": true
+    },
+    {
+      "op": "joint",
+      "id": "JY42_0",
+      "rail": "Y42",
+      "post": "P20",
+      "recipe": "large",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true
+    },
+    {
+      "op": "joint",
+      "id": "JY42_1",
+      "rail": "Y42",
+      "post": "P21",
+      "recipe": "large",
+      "entry": "slide",
+      "side": -1,
+      "provisional": true
+    }
+  ],
+  "provisional": true
+}
