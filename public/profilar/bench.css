@@ -1,0 +1,385 @@
+/* Host grid: ends | viewport over stations | inspector. */
+.bench-demo,
+.joint-bench {
+  --line: #d5dce4;
+  --ink: #182638;
+  --muted: #4a5869;
+  --surface: #f6f8fa;
+  --blue: #1f5fd1;
+  --hi: #e4efff;
+  --mono: 'IBM Plex Mono', 'Liberation Mono', monospace;
+  color: var(--ink);
+  font:
+    14px/1.45 'IBM Plex Sans',
+    Arial,
+    sans-serif;
+}
+.bench-demo *,
+.joint-bench * {
+  box-sizing: border-box;
+}
+.bench-demo {
+  margin: 0;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: 54px minmax(0, 1fr) 34px;
+  background: #fff;
+}
+.bench-demo > header,
+.bench-demo > footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 18px;
+  background: #172c39;
+  color: white;
+}
+.bench-demo > header strong {
+  font-size: 20px;
+  letter-spacing: -0.6px;
+}
+.bench-demo > header span {
+  border-left: 1px solid #7690a1;
+  margin: 0 16px 0 5px;
+  padding-left: 14px;
+  font-size: 16px;
+}
+.bench-demo > footer {
+  background: var(--surface);
+  color: var(--ink);
+  border-top: 1px solid var(--line);
+  font: 13px var(--mono);
+  white-space: pre;
+}
+.bench-demo .space {
+  flex: 1;
+}
+.bench-demo .ok {
+  color: #14623e;
+}
+.bench-demo .error {
+  color: #ae271e;
+}
+.bench-demo main {
+  display: grid;
+  grid-template-columns: 264px minmax(340px, 1fr) 342px;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: 0;
+}
+.bench-demo #scene {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  background: #e9edf2;
+  min-height: 0;
+  overflow: hidden;
+}
+.bench-demo canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.bench-demo nav {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: flex;
+  gap: 4px;
+}
+.bench-demo #axes {
+  position: absolute;
+  left: 10px;
+  bottom: 6px;
+  pointer-events: none;
+}
+.bench-demo #hint {
+  position: absolute;
+  bottom: 9px;
+  right: 14px;
+  font-size: 12px;
+  color: #374861;
+  background: #e9edf2e8;
+  padding: 3px 7px;
+  pointer-events: none;
+}
+.bench-demo button,
+.bench-demo select,
+.joint-bench :is(button, select) {
+  font: inherit;
+  color: inherit;
+  border: 1px solid #b7c3d1;
+  background: #fff;
+  border-radius: 4px;
+  padding: 6px 11px;
+  cursor: pointer;
+}
+.bench-demo button:hover:not(:disabled),
+.joint-bench button:hover:not(:disabled) {
+  background: var(--hi);
+  color: #113e83;
+  border-color: #9dbceb;
+}
+.bench-demo button:disabled,
+.joint-bench button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.bench-demo > header :is(button, select) {
+  background: #243f51;
+  border-color: #506474;
+  color: white;
+}
+.bench-demo :focus-visible,
+.joint-bench :focus-visible {
+  outline: 2px solid #2577fa;
+  outline-offset: 2px;
+}
+.joint-bench {
+  display: contents;
+}
+.joint-bench :is(.jb-ends, .jb-panel, .jb-strip) {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  background: white;
+}
+.joint-bench .jb-ends {
+  grid-column: 1;
+  grid-row: 1/-1;
+  border-right: 1px solid var(--line);
+}
+.joint-bench .jb-panel {
+  grid-column: 3;
+  grid-row: 1/-1;
+  border-left: 1px solid var(--line);
+}
+.joint-bench .jb-strip {
+  display: block;
+  grid-column: 2;
+  grid-row: 2;
+  border-top: 1px solid var(--line);
+  max-height: 27vh;
+  padding: 12px 18px;
+}
+.joint-bench .jb-strip:empty {
+  display: none;
+}
+.joint-bench h3 {
+  font-size: 12px;
+  line-height: 19px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1.1px;
+  color: var(--muted);
+  margin: 0;
+}
+.joint-bench .jb-detail h3 {
+  margin: 19px 0 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.joint-bench h2 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: -0.45px;
+}
+.joint-bench p {
+  margin: 4px 0 8px;
+  color: var(--muted);
+}
+.joint-bench ul {
+  margin: 0;
+  padding-left: 18px;
+}
+.joint-bench li + li {
+  margin-top: 4px;
+}
+.joint-bench .jb-list {
+  margin: 0 -12px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.joint-bench .jb-row,
+.joint-bench .jb-line {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 0;
+}
+.joint-bench .jb-row {
+  margin: 1px 5px;
+  padding: 8px 7px;
+  cursor: pointer;
+  border-radius: 3px;
+}
+.joint-bench .jb-row:hover {
+  background: var(--surface);
+}
+.joint-bench .jb-row:has(:checked) {
+  background: var(--hi);
+  color: #124ca8;
+}
+.joint-bench .jb-row input {
+  margin: 0 3px 0 0;
+  width: 15px;
+  height: 15px;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+.joint-bench :is(code, td, .jb-row span, .jb-line strong) {
+  font: 13px var(--mono);
+}
+.joint-bench .jb-row span,
+.joint-bench .jb-line strong {
+  margin-left: auto;
+  text-align: right;
+}
+.joint-bench .jb-row span {
+  color: var(--muted);
+}
+.joint-bench .jb-line strong {
+  font-weight: 600;
+}
+.joint-bench .jb-warn,
+.joint-bench .jb-error {
+  color: #805100;
+  background: #fff4d9;
+  padding: 7px 9px;
+  border-left: 3px solid #c78200;
+  margin-top: 10px;
+}
+.joint-bench .jb-error {
+  color: #972015;
+  background: #fff0ee;
+  border-color: #b52a20;
+}
+.joint-bench .jb-total {
+  margin-top: auto;
+  font-weight: 600;
+  color: #1454b1;
+  text-align: right;
+}
+.joint-bench button.jb-primary {
+  color: white;
+  background: var(--blue);
+  border-color: var(--blue);
+  font-weight: 600;
+  padding: 10px 12px;
+}
+.joint-bench button.jb-primary:hover:not(:disabled) {
+  color: white;
+  background: #134cae;
+}
+.joint-bench table {
+  margin-top: 7px;
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.joint-bench :is(td, th) {
+  padding: 5px 8px;
+  white-space: pre;
+  border-bottom: 1px solid #e4e9ef;
+}
+.joint-bench th {
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+}
+.joint-bench td:first-child {
+  color: #124ca8;
+  font-weight: bold;
+}
+
+.joint-bench .jb-disabled {
+  margin-top: auto;
+}
+
+.joint-bench .jb-tabs,
+.joint-bench .jb-stages {
+  display: flex;
+  gap: 4px;
+}
+.joint-bench .jb-tabs button,
+.joint-bench .jb-stages button {
+  flex: 1;
+  padding: 6px 3px;
+}
+.joint-bench button[aria-pressed='true'] {
+  color: #124ca8;
+  background: var(--hi);
+  border-color: #8cb4f2;
+  font-weight: bold;
+}
+.joint-bench button.jb-link {
+  color: #164fa5;
+  padding: 3px 4px;
+  border: 0;
+  background: none;
+  font: 13px var(--mono);
+  text-align: left;
+}
+.joint-bench td button.jb-link {
+  font-weight: 700;
+  padding: 0;
+}
+.joint-bench .jb-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  overflow: auto;
+  min-height: 26px;
+}
+.joint-bench input[type='range'] {
+  display: block;
+  width: 100%;
+  margin: 12px 0 16px;
+  accent-color: var(--blue);
+}
+
+.joint-bench .jb-strip h3 {
+  text-transform: none;
+  letter-spacing: 0.4px;
+  font-size: 13px;
+}
+
+.joint-bench .jb-edge {
+  border-left: 3px solid #a0b1c7;
+  padding: 6px 10px;
+  background: var(--surface);
+}
+.joint-bench .jb-edge small {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+}
+.joint-bench .jb-pin {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.joint-bench p.jb-ok {
+  color: #14623e;
+  font-weight: 600;
+}
+
+.joint-bench .jb-detail {
+  overflow: auto;
+  min-height: 80px;
+  scrollbar-width: thin;
+}
+.joint-bench .jb-detail h3 {
+  margin-top: 11px;
+  padding-top: 8px;
+}
+.joint-bench .jb-line {
+  padding: 3px 0;
+}
+.joint-bench .jb-panel > :not(.jb-detail, .jb-links) {
+  flex-shrink: 0;
+}

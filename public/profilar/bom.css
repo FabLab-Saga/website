@@ -1,0 +1,70 @@
+.bom-error { padding: 16px; color: #902017; background: white; border-left: 4px solid }
+/* Scoped to the active bill; the drawing shell owns its scrolling container. */
+.bom {
+  --rule: #d5dce4;
+  --ink: #172c39;
+  --blue: #1f5fd1;
+  background: white;
+  color: var(--ink);
+  padding: 24px 30px;
+  font: 14px/1.4 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+.bom-heading, .bom-stamp, .bom-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px }
+.bom-heading { gap: 12px 24px }
+.bom h1, .bom h2, .bom h3, .bom p { margin: 0 }
+.bom h1 { font-size: 26px; letter-spacing: -.03em }
+.bom-stamp b, .bom-unknown td:first-child { color: #805100 }
+.bom-stamp b { border: 1px solid; padding: 2px 8px; border-radius: 3px }
+.bom-actions { margin-left: auto }
+.bom-actions button { font: inherit; font-weight: 600; border: 1px solid var(--blue); background: white; color: var(--blue); border-radius: 4px; padding: 8px 16px; cursor: pointer }
+.bom-actions button:first-child { background: var(--blue); color: white }
+.bom-actions button:hover { color: white; background: var(--ink) }
+.bom-actions button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px }
+.bom p { color: #4a5869; margin-top: 6px }
+.bom-columns { display: grid; grid-template-columns: 4fr 5fr; gap: 36px }
+.bom table { border-collapse: collapse; width: 100%; text-align: left; margin-top: 20px; color: inherit; font: inherit }
+.bom caption, .bom h2 { text-align: left; font-size: 18px; font-weight: 650; padding-bottom: 6px; border-bottom: 2px solid var(--ink) }
+.bom small { float: right; font-weight: normal; font-size: 13px; padding-top: 5px; color: #4a5869 }
+.bom th, .bom td { padding: 6px 8px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top }
+.bom th { font-size: .93em; color: #4a5869; background: #f6f8fa; font-weight: 600 }
+.bom :is(td, th):last-child { text-align: right; font-weight: 650 }
+.bom code { color: #214970; font: 1em ui-monospace, monospace; display: inline-block; max-width: 100% }
+.bom-pieces { display: flex; flex-wrap: wrap; gap: 3px 18px }
+.bom-pieces span { display: inline-block; min-width: 9ch; max-width: 100% }
+.bom-pieces strong { font-weight: 600 }
+.bom-register { margin-top: 24px }
+.bom-register div { padding: 12px 0; border-bottom: 1px solid var(--rule); line-height: 1.6 }
+.bom-register h3 { margin-bottom: 5px; font-size: 1em }
+.bom-register code { margin-right: 1ch }
+@container (max-width: 1040px) {
+  .bom-columns { display: block }
+  .bom-actions { margin-left: 0 }
+}
+@container (max-width: 560px) {
+  .bom th, .bom td { padding: 6px 3px }
+  .bom small { float: none; display: block }
+  .bom-stamp { gap: 9px }
+  .bom-actions button { min-height: 44px }
+}
+@media screen and (max-width: 600px) { .bom { padding: 16px 12px } }
+@page profilar-bom { size: A4; margin: 14mm 13mm 22mm }
+@media print {
+  .bom { page: profilar-bom; container-type: normal; padding: 0; font-size: 11pt; color: black }
+  .bom { display: table; width: 100% }
+  .bom-heading { display: table-header-group; break-inside: avoid }
+  .bom-columns { display: contents }
+  .bom-stamp { border-bottom: 1px solid; padding-bottom: 2mm; margin-bottom: 3mm }
+  .bom-stamp strong { margin-right: auto }
+  .bom-actions { display: none }
+  .bom table { margin-top: 5mm }
+  .bom caption, .bom h2, .bom h3 { break-after: avoid }
+  .bom tr, .bom-register div { break-inside: avoid }
+  .bom th, .bom td { padding: 1.5mm 2mm }
+  .bom-columns section + section, .bom-register { break-inside: avoid }
+  .bom-register { margin: 0; font-size: 10pt }
+  .bom-register div { padding: 2mm 0; line-height: 1.45 }
+  .bom code { color: black }
+}

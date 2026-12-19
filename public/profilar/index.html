@@ -6,6 +6,9 @@
     <meta name="robots" content="noindex, nofollow">
     <title>Profílar · Frame editor</title>
     <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./inspect.css" />
+    <link rel="stylesheet" href="./bench.css" />
+    <link rel="stylesheet" href="./bom.css" />
     <link rel="stylesheet" href="./style.css" />
     <script defer src="./app.js"></script>
   </head>
@@ -19,41 +22,60 @@
         <circle cx="18" cy="18" r="4" />
       </svg>
       <h1>Profílar</h1>
-      <span id="summary"></span>
-      <button id="undo" aria-label="Undo" title="Undo (Ctrl Z)">↶</button>
-      <button id="redo" aria-label="Redo" title="Redo (Ctrl Shift Z)">↷</button>
-      <input id="file" type="file" accept=".json,application/json" hidden /><button id="open">
-        Open
-      </button>
-      <button id="save">Save</button>
+      <strong id="name">Untitled</strong><span id="state"></span>
+      <input id="file" type="file" accept=".json,application/json" hidden />
+      <button id="new">New</button><button id="open" title="Ctrl+O">Open</button>
+      <button id="link">Link</button>
+      <button id="save" title="Ctrl+S">Save</button>
+      <button id="bom" disabled>BOM</button>
+      <button id="guide" disabled>Instructions</button>
     </header>
-    <main>
-      <section id="work" aria-label="Drawing">
-        <div id="camera">
-          <button>Iso</button><button>Front</button><button>Top</button><button>Fit</button
-          ><svg
-            id="axes"
-            width="80"
-            height="58"
-            viewBox="-40 -29 80 58"
-            aria-label="Axis directions"
-          ></svg>
-        </div>
-        <canvas aria-label="3D frame"></canvas>
-        <div id="hint"></div>
-      </section>
-      <aside>
-        <nav aria-label="Tools">
-          <button id="draw">Draw</button><button id="bars">Bars</button
-          ><button id="cuts">Cuts</button><button id="parts">Parts</button
-          ><button id="order">Order</button>
-        </nav>
-        <div id="issues" role="alert" hidden></div>
-        <div id="panel"></div>
-      </aside>
-    </main>
+    <main aria-label="Drawing"></main>
+    <form id="prompt">
+      <label for="command">&gt;_</label>
+      <input
+        id="command"
+        autocomplete="off"
+        spellcheck="false"
+        aria-label="Command"
+        placeholder="Command   /"
+        list="verbs"
+      />
+      <datalist id="verbs"></datalist>
+      <details>
+        <summary id="echo" aria-live="polite">Command result</summary>
+        <textarea
+          id="reply"
+          aria-label="Command result JSON"
+          readonly
+          spellcheck="false"
+        ></textarea>
+      </details>
+    </form>
+    <div id="status"><span id="counts"></span><span id="actions"></span></div>
+    <div id="bill" role="dialog" aria-modal="true" aria-label="Bill of materials" hidden>
+      <button id="closeBill">Back to editor</button>
+      <div id="paper"></div>
+    </div>
     <dialog id="instructions" aria-label="Assembly instructions">
-      <form method="dialog"><button>Back to editor</button></form>
+      <form method="dialog"><button>Back to model</button></form>
+    </dialog>
+    <dialog id="links" aria-labelledby="linkTitle">
+      <form>
+        <h2 id="linkTitle">Share or open a drawing</h2>
+        <p>
+          Anyone with this link can read the drawing and its history. Use a file for sensitive work.
+        </p>
+        <textarea
+          aria-label="Drawing link"
+          maxlength="90000"
+          rows="4"
+          required
+          spellcheck="false"
+        ></textarea>
+        <p role="alert"></p>
+        <button type="button" id="cancelLink">Cancel</button><button>Open link</button>
+      </form>
     </dialog>
   </body>
 </html>
